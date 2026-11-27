@@ -1,0 +1,68 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Module;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+
+/**
+ * Startdaten: Werkzeuge, Rollen und Rechte aus BeisnerINSIDE 2.2,
+ * dazu drei Testbenutzer. Keine echten Mitarbeiterdaten!
+ * Ausführen: php artisan migrate:fresh --seed
+ */
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $modules = [
+            ['druckplanung', 'prod', 'calendar', 'Druckplanung', 'Planung', 'Aktuelle Maschinenbelegung und Termine der Woche.', null, null],
+            ['schichtplan', 'prod', 'shift', 'Schichtplan Druck', 'Planung', 'Schichten und Besetzung der Druckmaschinen.', null, null],
+            ['prinect', 'prod', 'plug', 'Prinect Workflow', 'Heidelberg Prinect', 'Druckvorstufe, Jobstatus und Freigaben.', null, null],
+            ['papier', 'prod', 'layers', 'Papierlager', 'BeisnerPAPERSTOCK', 'Bestände nach Sorte, Grammatur und Format suchen.', null, null],
+            ['lector', 'sales', 'grid', 'LECTOR', 'MIS', 'Kalkulation, Angebote, Aufträge, Kunden und Material.', null, null],
+            ['kunden', 'sales', 'search', 'Kundenrecherche', 'BeisnerCRM', 'Unternehmensprofil und Ansprechpartner vor dem Termin.', null, null],
+            ['papierpreise', 'sales', 'euro', 'Papierpreise', 'BeisnerPAPERPRICES', 'Basispreise der Papierlieferanten abfragen.', null, null],
+            ['vertrieb', 'sales', 'chart', 'Vertriebsauswertungen', 'LECTOR-Daten', 'Umsätze und Kennzahlen je Kunde und Mitarbeiter.', null, null],
+            ['besuche', 'sales', 'note', 'Besuchsberichte', 'Vertrieb', 'Kundenbesuche dokumentieren und nachhalten.', null, null],
+            ['timas', 'team', 'clock', 'Zeiterfassung', 'TiMaS', 'Arbeitszeiten, Urlaub und Abwesenheiten.', null, null],
+            ['outlook', 'comm', 'mail', 'Outlook', 'Microsoft 365', 'E-Mail, Kalender und Kontakte.', 'https://outlook.office.com/mail/', 'ms-outlook://'],
+            ['prompt', 'ki', 'wand', 'BeisnerPROMPT', 'Prompting-Tool', 'Ideen in gute KI-Prompts umwandeln, an mehrere KIs verteilen und Antworten vergleichen.', 'https://claude.ai/artifact/As72HdAscCmPYrfEgDwn9U', null],
+        ];
+
+        foreach ($modules as $i => [$key, $group, $icon, $name, $system, $desc, $url, $app]) {
+            Module::updateOrCreate(['key' => $key], [
+                'group' => $group, 'icon' => $icon, 'name' => $name, 'system' => $system,
+                'description' => $desc, 'url' => $url, 'app_url' => $app, 'sort' => ($i + 1) * 10,
+            ]);
+        }
+
+        $roles = [
+            ['admin', 'Administration', null, true, []],
+            ['gf', 'Geschäftsführung', 'sales', false, ['druckplanung', 'schichtplan', 'prinect', 'papier', 'lector', 'kunden', 'papierpreise', 'vertrieb', 'besuche', 'timas', 'outlook', 'prompt']],
+            ['vertrieb', 'Vertrieb', 'sales', false, ['druckplanung', 'papier', 'lector', 'kunden', 'papierpreise', 'vertrieb', 'besuche', 'timas', 'outlook']],
+            ['av', 'Arbeitsvorbereitung / Vorstufe', 'prod', false, ['druckplanung', 'schichtplan', 'prinect', 'papier', 'lector', 'papierpreise', 'timas', 'outlook']],
+            ['produktion', 'Produktion', 'prod', false, ['druckplanung', 'schichtplan', 'papier', 'timas', 'outlook']],
+        ];
+
+        foreach ($roles as [$key, $name, $primary, $full, $access]) {
+            $role = Role::updateOrCreate(['key' => $key], [
+                'name' => $name, 'primary_group' => $primary, 'full_access' => $full,
+            ]);
+            $role->modules()->sync(Module::whereIn('key', $access)->pluck('id'));
+        }
+
+        $users = [
+            ['Jan-Ole Stenzel', 'ole@beisner.test', 'admin'],
+            ['Beispiel Vertrieb', 'vertrieb@beisner.test', 'vertrieb'],
+            ['Beispiel Produktion', 'produktion@beisner.test', 'produktion'],
+        ];
+
+        foreach ($users as [$name, $email, $role]) {
+            User::updateOrCreate(['email' => $email], [
+                'name' => $name, 'role_id' => Role::where('key', $role)->value('id'), 'active' => true,
+            ]);
+        }
+    }
+}
