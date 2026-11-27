@@ -1,18 +1,89 @@
 # BeisnerINSIDE
 
-Die interne Plattform der **BEISNER DRUCK GmbH & Co. KG**: ein Dashboard, über das alle Mitarbeitenden ihre Werkzeuge erreichen – gefiltert nach ihrer Rolle.
+**Die interne Plattform der BEISNER DRUCK GmbH & Co. KG.**
+Ein Dashboard, über das alle Mitarbeitenden ihre Werkzeuge erreichen – gefiltert nach ihrer Rolle. Schritt für Schritt kommen eigene Funktionen dazu, die Daten aus LECTOR, TiMaS und Prinect übersichtlich zeigen.
 
-Dieses Repository enthält die **Server-Version 3.0**, gebaut mit [Laravel](https://laravel.com). Sie übernimmt Aussehen und Funktionen der Browser-Version 2.2 und ergänzt, was nur ein Server leisten kann:
+> **Stand 27.11.2026:** Entwicklungsversion 3.0 mit Testdaten. Der Server (Debian 13 auf VMware) steht ab 3.12.2026 bereit. Die Microsoft-Anmeldung folgt.
 
-| | Version 2.2 (HTML-Datei) | Version 3.0 (Laravel, dieses Repository) |
-|---|---|---|
-| Rechte | blenden Kacheln im Menü aus | werden bei **jedem Aufruf auf dem Server geprüft** |
-| Einstellungen | je Browser gespeichert | **zentral in der Datenbank**, für alle gleich |
-| Favoriten | je Browser | je Benutzerkonto, auf jedem Rechner |
-| Änderungen | nicht nachvollziehbar | **Protokoll**: wer hat wann was geändert |
-| Anmeldung | keine | Testanmeldung, später **Microsoft-Konto** |
+**Inhalt:** [Warum](#warum-beisnerinside) · [Projektrahmen](#projektrahmen) · [Wer macht was](#wer-macht-was) · [Aufbau](#so-ist-beisnerinside-aufgebaut) · [Fahrplan](#fahrplan) · [Ordner](#was-ist-was--rundgang-durch-die-ordner) · [Ausprobieren](#ausprobieren-auf-dem-eigenen-rechner) · [Server](#auf-dem-server) · [Arbeitsweise](#wie-änderungen-entstehen) · [Weitere Doku](#weitere-dokumentation)
 
-> **Stand:** Entwicklungsversion mit Testdaten. Die Microsoft-Anmeldung folgt nach Abstimmung mit CSB (siehe [docs/microsoft-login.md](docs/microsoft-login.md)).
+---
+
+## Warum BeisnerINSIDE?
+
+- **Ein Einstieg für alles:** statt Lesezeichen, Desktop-Symbolen und Excel-Listen eine Startseite je Rolle.
+- **Bessere Zahlen für den Vertrieb:** LECTOR liefert nur einfache Exporte. Mit dem Nur-Lesen-Zugang entstehen echte Auswertungen – der größte Hebel des Projekts.
+- **Weniger Handarbeit:** Papierbestand, Papierpreise und Bestellvorschlag greifen ineinander; Zeiten und Aufträge werden sichtbar, wo man sie braucht.
+- **Sauber und sicher:** Daten bleiben im Haus, Rechte werden zentral vergeben, jede Änderung ist nachvollziehbar.
+
+---
+
+## Projektrahmen
+
+BeisnerINSIDE ist das Dach über mehreren Teilprojekten. Einige laufen schon als eigenständige Werkzeuge und werden hier nach und nach eingebunden.
+
+| Teilprojekt | Wofür | Stand | Wie es in BeisnerINSIDE ankommt |
+|---|---|---|---|
+| **BeisnerDASHBOARD** | Startseite, Menü nach Rollen, Favoriten, Schnellstart | 2.2 im Browser · **3.0 = dieses Repository** | Kern der Plattform |
+| **BeisnerPAPERSTOCK** | Papierlager durchsuchen: Gattung, Grammatur, Format, Großhändler, Datenblatt | Vorschau v9, Paket fürs Firmennetz | Link, später Modul mit Bestellvorschlag |
+| **BeisnerPAPERPRICES** | Einkaufspreise für Papier, Fakturapreis je 100 kg | 2.2 · Basispreise ab 16.10.2026 | Kachel mit Schnellsuche |
+| **BeisnerCRM** | Mini-CRM: Kunden, Kampagnen, Recherche vor Terminen | 2.1 | Kunden nur aus LECTOR, später eigenes Modul |
+| **BeisnerTIME** | Zeiterfassung TiMaS anbinden | Konzept fertig, Lizenz offen | Anwesenheit, Tageszettel Vorstufe, Terminals Buchbinderei |
+| **BeisnerPROMPT** | Werkbank für gute KI-Prompts | läuft | verlinkt unter KI-Werkzeuge |
+| **BeisnerSOCIALMEDIA** | Texte für LinkedIn, Facebook, Instagram | läuft | verlinkt unter Kommunikation |
+| **BeisnerNEWS** | Branchen-News kompakt, dreimal am Tag | Idee | geplante Kachel |
+| **Prinect** | Auftrags- und Maschinenstatus aus Heidelberg Prinect | Fragen an Heidelberg offen | Link auf Lese-Ansicht, später Prinect API |
+
+Bewusst **nicht** geplant: ein großes CRM-System, der Ausbau der JDF-Anbindung LECTOR ↔ Prinect, automatische Bestellungen ohne menschliche Freigabe.
+
+---
+
+## Wer macht was
+
+| Wer | Aufgabe |
+|---|---|
+| **Ole** (Jan-Ole Stenzel, Vertriebsleitung, Prokura) | Auftraggeber, legt Prioritäten fest, **gibt jede Änderung frei** |
+| **Externer Entwickler** | programmiert mit Ole zusammen, prüft Technik und Sicherheit |
+| **Claude** | schreibt Code und Doku nach den Regeln in [CLAUDE.md](CLAUDE.md) |
+| **Geschäftsführung** (Hauke und Helge BEISNER) | gibt Phasen und Budget frei |
+| **Sabine Frommann** (Prokura) | Abstimmung mit der Datenschutz-Kanzlei |
+| **CSB** | Server, Netz, Backup, Microsoft 365 |
+| **CAI** (LECTOR), **P&S / m.e.g.** (TiMaS), **Heidelberg** (Prinect) | Hersteller der angebundenen Systeme |
+
+---
+
+## So ist BeisnerINSIDE aufgebaut
+
+```
+  Browser im Firmennetz  ──HTTPS──►  Debian-13-VM (VMware, CSB, gesichert)
+                                      ┌───────────────────────────────────┐
+                                      │  Caddy (Webserver, HTTPS)          │
+                                      │  BeisnerINSIDE (Laravel, PHP)      │
+                                      │  PostgreSQL (Rollen, Rechte, …)    │
+                                      └──────────────┬────────────────────┘
+                                                     │ nur lesen
+                     ┌───────────────────┬───────────┴─────────┬────────────────────┐
+                     ▼                   ▼                     ▼                    ▼
+               LECTOR (SQL)        TiMaS (REST)          Prinect (PTR)        Fileserver
+               Kunden, Umsätze     Anwesenheit           Auftragsstatus       Papier-Excel
+                                                                              
+  Anmeldung: Microsoft 365 (Entra ID, Zwei-Faktor)        Code: privates GitHub-Repository
+```
+
+Grundsätze: **nur lesen** aus den Fremdsystemen · **Rechte auf dem Server** · **Daten bleiben im Haus** · **jede Änderung protokolliert**.
+
+---
+
+## Fahrplan
+
+| Phase | Zeitraum | Inhalt | Ergebnis |
+|---|---|---|---|
+| 0 · Klären | Nov – Dez 2026 | Server steht (3.12.), TiMaS-Lizenz und HTTPS, Fragen an Heidelberg | Zielbild |
+| 1 · Fundament | Dez 2026 – Mär 2027 | Laravel-Version auf den Server, Microsoft-Login, Rollen, Papier-Werkzeuge verlinkt | Server-Version live |
+| 2 · Daten | Apr – Jun 2027 | Vertriebsauswertungen aus LECTOR, BeisnerCRM mit LECTOR, Bestellvorschlag Papier | Daten angebunden |
+| 3 · Zeiten | ab Jul 2027 | BeisnerTIME: Anwesenheit, Tageszettel Vorstufe, Terminals Buchbinderei, Schichtplan | Zeiten angebunden |
+
+Die Zeiträume sind Schätzungen neben dem Tagesgeschäft.
 
 ---
 
@@ -22,79 +93,82 @@ Laravel gibt eine feste Ordnung vor. Wer sie einmal kennt, findet sich in jedem 
 
 | Ordner / Datei | Was steckt drin | Vergleich aus dem Druckhaus |
 |---|---|---|
-| `routes/web.php` | **Alle Adressen** der Plattform und wer sie aufrufen darf | Der Laufzettel: welcher Auftrag wohin geht |
-| `app/Http/Controllers/` | **Die Abläufe**: was passiert, wenn eine Seite aufgerufen oder ein Formular abgeschickt wird | Die Arbeitsvorbereitung |
-| `app/Models/` | **Die Dinge**, mit denen gearbeitet wird: Benutzer, Rolle, Werkzeug, Protokolleintrag | Die Stammdaten im MIS |
-| `resources/views/` | **Das Aussehen** der Seiten (Blade-Vorlagen = HTML mit Platzhaltern) | Das Layout / die Druckvorlage |
-| `public/` | Was der Browser direkt lädt: CSS, Schriften, Logo | Das fertige Druckprodukt |
+| `routes/web.php` | **Alle Adressen** und wer sie aufrufen darf | Der Laufzettel |
+| `app/Http/Controllers/` | **Die Abläufe** hinter jeder Seite und jedem Formular | Die Arbeitsvorbereitung |
+| `app/Models/` | **Die Dinge**: Benutzer, Rolle, Werkzeug, Protokolleintrag | Die Stammdaten |
+| `app/Support/` | Hilfsbausteine: Protokoll, persönliches Dashboard | Die Werkzeugkiste |
+| `app/Integrations/` | *(folgt)* Lese-Anbindungen an LECTOR, TiMaS, Prinect | Die Schnittstellen zur Nachbarabteilung |
+| `resources/views/` | **Das Aussehen** der Seiten (Blade = HTML mit Platzhaltern) | Die Druckvorlage |
+| `public/` | CSS, Schriften, Logo – lädt der Browser direkt | Das fertige Produkt |
 | `database/migrations/` | **Aufbau der Datenbank-Tabellen**, Schritt für Schritt | Der Bauplan des Lagers |
-| `database/seeders/` | **Startdaten**: Werkzeuge, Rollen und Testbenutzer aus Version 2.2 | Die Erstbestückung |
-| `config/beisner.php` | Version, Bereiche, Bausteine, Schalter für die Anmeldung | Die Maschineneinstellungen |
-| `tests/` | **Prüfroutinen**: laufen automatisch bei jeder Änderung | Der Andruck vor dem Fortdruck |
-| `.env` | Geheime Zugangsdaten des Servers – **liegt nie in GitHub** | Der Tresor |
-| `docker-compose.yml`, `Dockerfile`, `docker/` | Wie die Plattform auf dem Debian-Server läuft | Die Aufstellung der Maschine |
-| `CLAUDE.md` | Arbeitsregeln für Claude beim Programmieren | Die Arbeitsanweisung |
-| `vendor/` | Laravel selbst und weitere Bibliotheken – entsteht mit `composer install`, liegt nicht in GitHub | Zugekaufte Komponenten |
+| `database/seeders/` | **Startdaten** aus Version 2.2 und Testbenutzer | Die Erstbestückung |
+| `config/beisner.php` | Version, Bereiche, Bausteine, Schalter | Die Maschineneinstellungen |
+| `tests/` | **Prüfroutinen** – laufen bei jeder Änderung | Der Andruck |
+| `.env` | Geheime Zugangsdaten – **nie in GitHub** | Der Tresor |
+| `docker-compose.yml`, `Dockerfile`, `docker/` | Betrieb auf dem Server | Die Aufstellung der Maschine |
+| `CLAUDE.md` | Arbeitsregeln für Claude | Die Arbeitsanweisung |
+| `docs/` | Hintergründe: Anbindungen, Datenschutz, Entscheidungen, Server | Das Handbuch |
+| `vendor/` | Laravel und weitere Bibliotheken – entsteht mit `composer install` | Zugekaufte Komponenten |
 
-**Ein Beispiel, wie alles zusammenspielt:** Jemand aus der Produktion klickt im Menü auf „LECTOR“.
-1. `routes/web.php` kennt die Adresse `/werkzeuge/lector` und verlangt: angemeldet **und** Recht `use-module`.
-2. Die Regel `use-module` steht in `app/Providers/AppServiceProvider.php` und fragt das Modell `User`: Darf seine Rolle dieses Werkzeug?
-3. Nein → Fehlerseite „403 – Kein Zugriff“. Ja → `ModuleController` lädt die Daten und zeigt `resources/views/pages/module.blade.php`.
+**Beispiel:** Jemand aus der Produktion klickt im Menü auf „LECTOR“.
+1. `routes/web.php` kennt `/werkzeuge/lector` und verlangt: angemeldet **und** Recht `use-module`.
+2. Die Regel steht in `app/Providers/AppServiceProvider.php` und fragt: Darf die Rolle dieses Werkzeug?
+3. Nein → „Kein Zugriff“. Ja → `ModuleController` zeigt `resources/views/pages/module.blade.php`.
 
 ---
 
 ## Ausprobieren auf dem eigenen Rechner
 
-**Am einfachsten unter Windows: [Laravel Herd](https://herd.laravel.com/windows)** (kostenlos). Herd bringt PHP und Composer mit.
+**Windows, am einfachsten mit [Laravel Herd](https://herd.laravel.com/windows)** (kostenlos, bringt PHP und Composer mit):
 
 1. Herd installieren und starten.
-2. Dieses Repository in den Herd-Ordner legen (Standard: `%USERPROFILE%\Herd`), z. B. als `beisner-inside`.
-3. Im Ordner eine Eingabeaufforderung öffnen und einmalig ausführen:
-   ```
-   composer run setup
-   ```
-   Das installiert Laravel, legt die Einstellungsdatei `.env` und eine Test-Datenbank an und spielt die Startdaten ein.
-4. Im Browser öffnen: **http://beisner-inside.test**
-5. Auf der Anmeldeseite einen Testbenutzer anklicken – z. B. „Beispiel Produktion“ – und schauen, was diese Rolle sieht.
+2. Repository in den Herd-Ordner legen (Standard `%USERPROFILE%\Herd`), Ordnername `beisner-inside`.
+3. Im Ordner einmalig: `composer run setup`
+4. Browser: **http://beisner-inside.test**
+5. Testbenutzer anklicken, z. B. „Beispiel Produktion“, und vergleichen, was jede Rolle sieht.
 
-Ohne Herd geht es mit PHP 8.3+ und Composer genauso; Schritt 4 ist dann `php artisan serve` und die Adresse **http://localhost:8000**.
+Ohne Herd: PHP 8.3+ und Composer installieren, dann `composer run setup` und `php artisan serve` → **http://localhost:8000**.
 
-**Prüfroutinen laufen lassen:** `composer test`
-
-**Alles auf Anfang:** `php artisan migrate:fresh --seed`
+| Befehl | Wirkung |
+|---|---|
+| `composer test` | alle Prüfroutinen ausführen |
+| `php artisan migrate:fresh --seed` | Datenbank auf Anfang setzen |
+| `php artisan route:list` | alle Adressen anzeigen |
 
 ---
 
-## Auf dem Server (Debian 13, VMware, CSB)
+## Auf dem Server
 
-Kurzfassung – Details in [docs/server.md](docs/server.md):
-
-```bash
-git clone <repository> beisner-inside && cd beisner-inside
-cp .env.example .env        # Werte für den Server eintragen, BEISNER_TEST_LOGIN=false
-docker compose up -d --build
-docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate --force
-```
+Debian 13 als VMware-VM bei BEISNER DRUCK, eingerichtet und gesichert von CSB. Einrichtung, HTTPS, Updates und Backup: **[docs/server.md](docs/server.md)**.
 
 ---
 
 ## Wie Änderungen entstehen
 
-1. Aufgabe wird als **Issue** in GitHub festgehalten.
-2. Claude arbeitet auf einem eigenen **Branch** und nur mit Testdaten (Regeln: `CLAUDE.md`).
-3. GitHub prüft automatisch: Tests und bekannte Sicherheitslücken (`.github/workflows/tests.yml`).
-4. **Ole prüft den Pull Request und gibt frei.** Erst dann landet die Änderung in `main`.
-5. CSB spielt die freigegebene Version auf den Server: erst Test-VM, dann Betrieb.
+```
+Idee/Aufgabe ──► Issue in GitHub ──► Branch ──► Code + Test ──► Pull Request ──► automatische Prüfung ──► Ole gibt frei ──► main ──► Test-VM ──► Betrieb
+```
+
+1. Jede Aufgabe ist ein **Issue** in GitHub mit kurzer Beschreibung: Was soll für wen besser werden?
+2. Gearbeitet wird auf einem **Branch**, nur mit Testdaten.
+3. GitHub prüft automatisch Tests und bekannte Sicherheitslücken.
+4. **Ole prüft und gibt frei.** Die PR-Vorlage fragt die wichtigen Punkte ab.
+5. Freigegebene Versionen kommen erst auf die Testumgebung, dann in den Betrieb.
+
+**GitHub-Zugang:** Das Repository gehört BEISNER DRUCK. Empfehlung: eine GitHub-Organisation „beisner-druck“ mit Ole als Eigentümer, der Entwickler als Mitglied. So bleibt der Code beim Unternehmen, auch wenn sich Zuständigkeiten ändern.
 
 ---
 
-## Nächste Schritte
+## Weitere Dokumentation
 
-- [ ] Gespräch mit CSB auswerten: VM, Docker, HTTPS, Backup
-- [ ] Microsoft-Anmeldung einbauen ([docs/microsoft-login.md](docs/microsoft-login.md))
-- [ ] Links für BeisnerPAPERSTOCK und BeisnerPAPERPRICES eintragen, sobald sie auf dem Fileserver liegen
-- [ ] Mitteilungen als eigene Funktion (Geschäftsleitung schreibt, alle lesen)
-- [ ] Datenschutz-Abstimmung mit Sabine Frommann und der Kanzlei, **bevor** echte Mitarbeiterdaten eingetragen werden
+| Dokument | Inhalt |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Arbeitsregeln, Projektrahmen, Definition „fertig“ |
+| [docs/integrationen.md](docs/integrationen.md) | LECTOR, TiMaS, Prinect, Microsoft 365, Fileserver – was geht, was nicht |
+| [docs/datenschutz.md](docs/datenschutz.md) | Datenschutz-Fahrplan, Rollen, Aufbewahrung |
+| [docs/entscheidungen.md](docs/entscheidungen.md) | Getroffene Entscheidungen mit Begründung |
+| [docs/server.md](docs/server.md) | Betrieb, HTTPS, Updates, Backup |
+| [docs/microsoft-login.md](docs/microsoft-login.md) | Plan für die Microsoft-Anmeldung |
+| [docs/einstieg-entwicklung.md](docs/einstieg-entwicklung.md) | Erster Tag für neue Mitwirkende |
 
 © BEISNER DRUCK GmbH & Co. KG · Fortschritt und Leidenschaft seit 1924.
