@@ -125,6 +125,7 @@ Jede Anbindung bekommt einen eigenen Ordner `app/Integrations/<System>/` mit ein
 
 - Aussehen aus BeisnerINSIDE 2.2: dunkle Menüleiste links, helle Arbeitsfläche, Blau `#3b5bdb` als Akzent, Dunkelmodus folgt dem System.
 - Schriften Inter, Inter Tight, IBM Plex Mono – **lokal** in `public/fonts`.
+- **App-Symbole:** jedes eigene Teilprojekt hat ein einheitliches Symbol (`public/icons/beisner-<name>.svg`, klein `-symbol.svg`): abgerundetes Quadrat, Farbverlauf, oben BEISNER, Mitte Liniensymbol, unten ein kurzes Wort in Versalien. Neue Teilprojekte bekommen ihr Symbol über `resources/app-icons/gen.py`.
 - Logo `public/images/beisner-druck-logo.png`. Fußzeile: „© BEISNER DRUCK GmbH & Co. KG · Fortschritt und Leidenschaft seit 1924.“
 - Sprache der Oberfläche: Deutsch, Anrede **du**, kurz und sachlich. Keine Anglizismen, wo es ein gutes deutsches Wort gibt.
 - Leere Zustände erklären, was zu tun ist („Verknüpfung folgt“, „Noch keine Favoriten“).

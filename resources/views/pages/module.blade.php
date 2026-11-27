@@ -4,7 +4,11 @@
 
 @section('content')
     <div class="mhead">
-        <span class="ic"><x-icon :name="$module->icon"/></span>
+        @if ($module->app_icon)
+            <img class="appicon lg" src="{{ $module->appIconUrl() }}" alt="" width="72" height="72">
+        @else
+            <span class="ic"><x-icon :name="$module->icon"/></span>
+        @endif
         <div>
             <h1>{{ $module->name }}</h1>
             <p class="lead">{{ $module->description }}</p>

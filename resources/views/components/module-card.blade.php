@@ -5,7 +5,11 @@
         @csrf
         <button class="star{{ $fav ? ' on' : '' }}" aria-pressed="{{ $fav ? 'true' : 'false' }}" title="{{ $fav ? 'Aus Favoriten entfernen' : 'Zu Favoriten' }}"><x-icon name="star"/></button>
     </form>
-    <span class="ic"><x-icon :name="$module->icon"/></span>
+    @if ($module->app_icon)
+        <img class="appicon" src="{{ $module->appIconUrl() }}" alt="" width="52" height="52">
+    @else
+        <span class="ic"><x-icon :name="$module->icon"/></span>
+    @endif
     <h3><a href="{{ route('modules.show', $module->key) }}">{{ $module->name }}</a></h3>
     <p>{{ $module->description }}</p>
     <div class="acts">

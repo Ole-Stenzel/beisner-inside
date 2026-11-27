@@ -29,21 +29,27 @@ class DatabaseSeeder extends Seeder
             ['timas', 'team', 'clock', 'Zeiterfassung', 'TiMaS', 'Arbeitszeiten, Urlaub und Abwesenheiten.', null, null],
             ['outlook', 'comm', 'mail', 'Outlook', 'Microsoft 365', 'E-Mail, Kalender und Kontakte.', 'https://outlook.office.com/mail/', 'ms-outlook://'],
             ['prompt', 'ki', 'wand', 'BeisnerPROMPT', 'Prompting-Tool', 'Ideen in gute KI-Prompts umwandeln, an mehrere KIs verteilen und Antworten vergleichen.', 'https://claude.ai/artifact/As72HdAscCmPYrfEgDwn9U', null],
+            ['socialmedia', 'comm', 'note', 'BeisnerSOCIALMEDIA', 'Texte für Social Media', 'Postings für LinkedIn, Facebook und Instagram vorbereiten – zum Kopieren, kein direktes Posten.', 'https://claude.ai/artifact/XNEaaRvozFE7TntmTXMBtu', null],
+            ['news', 'comm', 'bell', 'BeisnerNEWS', 'Branchen-News', 'Branchen-News kompakt: morgens, mittags und gegen 16 Uhr.', null, null],
         ];
+
+        // Einheitliche App-Symbole der eigenen Teilprojekte
+        $appIcons = ['papier' => 'stock', 'papierpreise' => 'prices', 'kunden' => 'crm', 'timas' => 'time', 'prompt' => 'prompt', 'socialmedia' => 'social', 'news' => 'news'];
 
         foreach ($modules as $i => [$key, $group, $icon, $name, $system, $desc, $url, $app]) {
             Module::updateOrCreate(['key' => $key], [
                 'group' => $group, 'icon' => $icon, 'name' => $name, 'system' => $system,
                 'description' => $desc, 'url' => $url, 'app_url' => $app, 'sort' => ($i + 1) * 10,
+                'app_icon' => $appIcons[$key] ?? null,
             ]);
         }
 
         $roles = [
             ['admin', 'Administration', null, true, []],
-            ['gf', 'Geschäftsführung', 'sales', false, ['druckplanung', 'schichtplan', 'prinect', 'papier', 'lector', 'kunden', 'papierpreise', 'vertrieb', 'besuche', 'timas', 'outlook', 'prompt']],
-            ['vertrieb', 'Vertrieb', 'sales', false, ['druckplanung', 'papier', 'lector', 'kunden', 'papierpreise', 'vertrieb', 'besuche', 'timas', 'outlook']],
-            ['av', 'Arbeitsvorbereitung / Vorstufe', 'prod', false, ['druckplanung', 'schichtplan', 'prinect', 'papier', 'lector', 'papierpreise', 'timas', 'outlook']],
-            ['produktion', 'Produktion', 'prod', false, ['druckplanung', 'schichtplan', 'papier', 'timas', 'outlook']],
+            ['gf', 'Geschäftsführung', 'sales', false, ['druckplanung', 'schichtplan', 'prinect', 'papier', 'lector', 'kunden', 'papierpreise', 'vertrieb', 'besuche', 'timas', 'outlook', 'prompt', 'socialmedia', 'news']],
+            ['vertrieb', 'Vertrieb', 'sales', false, ['druckplanung', 'papier', 'lector', 'kunden', 'papierpreise', 'vertrieb', 'besuche', 'timas', 'outlook', 'socialmedia', 'news']],
+            ['av', 'Arbeitsvorbereitung / Vorstufe', 'prod', false, ['druckplanung', 'schichtplan', 'prinect', 'papier', 'lector', 'papierpreise', 'timas', 'outlook', 'news']],
+            ['produktion', 'Produktion', 'prod', false, ['druckplanung', 'schichtplan', 'papier', 'timas', 'outlook', 'news']],
         ];
 
         foreach ($roles as [$key, $name, $primary, $full, $access]) {

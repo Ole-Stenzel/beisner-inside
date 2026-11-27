@@ -67,7 +67,7 @@
         <p>Web-Link öffnet im Browser, Desktop-App startet das installierte Programm über sein Protokoll (z. B. ms-outlook://). Ohne beides erscheint „Verknüpfung folgt“.</p>
         <div class="scroll">
             <table class="edit">
-                <thead><tr><th>Name</th><th>Beschreibung</th><th>Bereich</th><th>Symbol</th><th>Web-Link</th><th>Desktop-App</th><th></th></tr></thead>
+                <thead><tr><th>Name</th><th>Beschreibung</th><th>Bereich</th><th>Symbol</th><th>App-Symbol</th><th>Web-Link</th><th>Desktop-App</th><th></th></tr></thead>
                 <tbody>
                 @foreach ($modules as $m)
                     @php $f = 'mod-'.$m->id; @endphp
@@ -76,6 +76,7 @@
                         <td><input type="text" form="{{ $f }}" name="description" value="{{ $m->description }}" class="wide" aria-label="Beschreibung"><input type="hidden" form="{{ $f }}" name="system" value="{{ $m->system }}"></td>
                         <td><select form="{{ $f }}" name="group" aria-label="Bereich">@foreach (config('beisner.groups') as $gid => $gname)<option value="{{ $gid }}" @selected($m->group === $gid)>{{ $gname }}</option>@endforeach</select></td>
                         <td><select form="{{ $f }}" name="icon" aria-label="Symbol">@foreach ($icons as $icon)<option value="{{ $icon }}" @selected($m->icon === $icon)>{{ $icon }}</option>@endforeach</select></td>
+                        <td><select form="{{ $f }}" name="app_icon" aria-label="App-Symbol"><option value="">–</option>@foreach (config('beisner.app_icons') as $ai => $aiName)<option value="{{ $ai }}" @selected($m->app_icon === $ai)>{{ $aiName }}</option>@endforeach</select></td>
                         <td><input type="url" form="{{ $f }}" name="url" value="{{ $m->url }}" placeholder="https://…" class="wide" aria-label="Web-Link"></td>
                         <td><input type="text" form="{{ $f }}" name="app_url" value="{{ $m->app_url }}" placeholder="z. B. lector://" aria-label="Desktop-App"></td>
                         <td class="nowrap">

@@ -1,0 +1,65 @@
+[
+ {
+  "key": "inside",
+  "word": "INSIDE",
+  "name": "BeisnerINSIDE / BeisnerDASHBOARD",
+  "top": "#4C6CF0",
+  "bot": "#2B44B8"
+ },
+ {
+  "key": "stock",
+  "word": "STOCK",
+  "name": "BeisnerPAPERSTOCK",
+  "top": "#14A3C7",
+  "bot": "#0B6E8C"
+ },
+ {
+  "key": "prices",
+  "word": "PRICES",
+  "name": "BeisnerPAPERPRICES",
+  "top": "#E39A1B",
+  "bot": "#B06A00"
+ },
+ {
+  "key": "crm",
+  "word": "CRM",
+  "name": "BeisnerCRM",
+  "top": "#E0534A",
+  "bot": "#A8302A"
+ },
+ {
+  "key": "time",
+  "word": "TIME",
+  "name": "BeisnerTIME",
+  "top": "#2FA463",
+  "bot": "#1A7041"
+ },
+ {
+  "key": "prompt",
+  "word": "PROMPT",
+  "name": "BeisnerPROMPT",
+  "top": "#7556D6",
+  "bot": "#4A2FA0"
+ },
+ {
+  "key": "social",
+  "word": "SOCIAL",
+  "name": "BeisnerSOCIALMEDIA",
+  "top": "#D6418F",
+  "bot": "#9C1F62"
+ },
+ {
+  "key": "news",
+  "word": "NEWS",
+  "name": "BeisnerNEWS",
+  "top": "#4F5B6B",
+  "bot": "#2A323D"
+ },
+ {
+  "key": "calendar",
+  "word": "CALENDAR",
+  "name": "BeisnerCALENDAR",
+  "top": "#169C8E",
+  "bot": "#0B6A60"
+ }
+]

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Module extends Model
 {
-    protected $fillable = ['key', 'group', 'icon', 'name', 'system', 'description', 'url', 'app_url', 'sort'];
+    protected $fillable = ['key', 'group', 'icon', 'app_icon', 'name', 'system', 'description', 'url', 'app_url', 'sort'];
 
     public function roles(): BelongsToMany
     {
@@ -17,6 +17,16 @@ class Module extends Model
     public function isLinked(): bool
     {
         return filled($this->url) || filled($this->app_url);
+    }
+
+    /** Pfad zum einheitlichen App-Symbol, falls es ein eigenes Teilprojekt ist */
+    public function appIconUrl(bool $symbolOnly = false): ?string
+    {
+        if (! $this->app_icon) {
+            return null;
+        }
+
+        return asset('icons/beisner-'.$this->app_icon.($symbolOnly ? '-symbol' : '').'.svg');
     }
 
     public function groupName(): string

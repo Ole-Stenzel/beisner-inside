@@ -29,6 +29,19 @@ return [
         'ki' => 'KI-Werkzeuge',
     ],
 
+    // Einheitliche App-Symbole der Teilprojekte (public/icons/beisner-<schlüssel>.svg)
+    'app_icons' => [
+        'inside' => 'BeisnerINSIDE',
+        'stock' => 'BeisnerPAPERSTOCK',
+        'prices' => 'BeisnerPAPERPRICES',
+        'crm' => 'BeisnerCRM',
+        'time' => 'BeisnerTIME',
+        'prompt' => 'BeisnerPROMPT',
+        'social' => 'BeisnerSOCIALMEDIA',
+        'news' => 'BeisnerNEWS',
+        'calendar' => 'BeisnerCALENDAR',
+    ],
+
     // Bausteine auf der Übersicht, die jeder für sich ein- und ausblenden kann
     'widgets' => [
         'quick' => 'Schnellstart',
@@ -38,7 +51,7 @@ return [
     ],
 
     'changelog' => [
-        ['v' => '3.0', 'date' => 'in Arbeit', 'text' => 'Server-Version mit Laravel: Rechte werden auf dem Server geprüft und nicht nur im Menü ausgeblendet, Rechte-Änderungen werden protokolliert, Einstellungen liegen zentral in der Datenbank. Microsoft-Anmeldung folgt nach Abstimmung mit CSB.'],
+        ['v' => '3.0', 'date' => 'in Arbeit', 'text' => 'Server-Version mit Laravel: Rechte werden auf dem Server geprüft und nicht nur im Menü ausgeblendet, Rechte-Änderungen werden protokolliert, Einstellungen liegen zentral in der Datenbank. Microsoft-Anmeldung folgt nach Abstimmung mit CSB. Einheitliche App-Symbole für alle Teilprojekte, neue Kacheln BeisnerSOCIALMEDIA und BeisnerNEWS.'],
         ['v' => '2.2', 'date' => '26.11.2026', 'text' => 'Neuer Bereich KI-Werkzeuge mit BeisnerPROMPT.'],
         ['v' => '2.1', 'date' => '26.11.2026', 'text' => 'Schnellstart für Desktop-Apps, Favoriten, Bausteine ein- und ausblenden, Hauptrubrik je Rolle.'],
         ['v' => '2.0', 'date' => '26.11.2026', 'text' => 'Umbenannt in BeisnerINSIDE (vormals BEISNER Toolbox). Menüleiste mit Bereichen, gefiltert nach Rolle.'],

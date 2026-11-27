@@ -140,6 +140,7 @@ class RightsController extends Controller
             'system' => ['nullable', 'string', 'max:80'],
             'group' => ['required', Rule::in(array_keys(config('beisner.groups')))],
             'icon' => ['required', Rule::in(array_keys(config('beisner-icons')))],
+            'app_icon' => ['nullable', Rule::in(array_keys(config('beisner.app_icons')))],
             'url' => ['nullable', 'url:https,http', 'max:500'],
             // Desktop-Apps starten über ein eigenes Protokoll, z. B. ms-outlook://
             'app_url' => ['nullable', 'string', 'max:200', 'regex:/^[a-z][a-z0-9+.\-]*:/i', 'not_regex:/^\s*(javascript|data|vbscript):/i'],

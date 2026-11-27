@@ -5,7 +5,7 @@
         <div class="launch">
             @foreach ($launch as $m)
                 <a class="lb" href="{{ $m->app_url ?: $m->url }}" @unless ($m->app_url) target="_blank" rel="noopener" @endunless title="{{ $m->name }} {{ $m->app_url ? 'als Desktop-App' : 'im Browser' }} öffnen">
-                    <span class="ic"><x-icon :name="$m->icon"/></span>{{ $m->name }}<small>{{ $m->app_url ? 'Desktop-App' : 'Web' }}</small>
+                    @if ($m->app_icon)<img class="appicon" src="{{ $m->appIconUrl() }}" alt="" width="52" height="52">@else<span class="ic"><x-icon :name="$m->icon"/></span>@endif{{ $m->name }}<small>{{ $m->app_url ? 'Desktop-App' : 'Web' }}</small>
                 </a>
             @endforeach
         </div>
