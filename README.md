@@ -104,6 +104,7 @@ Laravel gibt eine feste Ordnung vor. Wer sie einmal kennt, findet sich in jedem 
 | `database/seeders/` | **Startdaten** aus Version 2.2 und Testbenutzer | Die Erstbestückung |
 | `config/beisner.php` | Version, Bereiche, Bausteine, Schalter | Die Maschineneinstellungen |
 | `tests/` | **Prüfroutinen** – laufen bei jeder Änderung | Der Andruck |
+| `docs/specs/`, `drafts/` | **Beschreibungen und Baupläne** der nächsten Module | Die Auftragstasche |
 | `.env` | Geheime Zugangsdaten – **nie in GitHub** | Der Tresor |
 | `docker-compose.yml`, `Dockerfile`, `docker/` | Betrieb auf dem Server | Die Aufstellung der Maschine |
 | `CLAUDE.md` | Arbeitsregeln für Claude | Die Arbeitsanweisung |
@@ -170,5 +171,11 @@ Idee/Aufgabe ──► Issue in GitHub ──► Branch ──► Code + Test �
 | [docs/server.md](docs/server.md) | Betrieb, HTTPS, Updates, Backup |
 | [docs/microsoft-login.md](docs/microsoft-login.md) | Plan für die Microsoft-Anmeldung |
 | [docs/einstieg-entwicklung.md](docs/einstieg-entwicklung.md) | Erster Tag für neue Mitwirkende |
+| [docs/aufgaben.md](docs/aufgaben.md) | **Aufgabenliste A0–A10 mit fertigen Aufträgen für Claude Code** |
+| [docs/specs/](docs/specs/) | Beschreibung jeder Funktion: Ziel, Rechte, Daten, Seiten, Regeln, Prüfkriterien |
+| [drafts/](drafts/) | Baupläne im Blueprint-Format – Laravel erzeugt daraus das Grundgerüst eines Moduls |
+| [database/demo/](database/demo/) | Testdaten-Welt: 150 erfundene Kunden mit Umsätzen 2021–2026 |
+| [docs/lector-schema/](docs/lector-schema/) | Abfrage für CSB: nur Aufbau der LECTOR-Datenbank, keine Inhalte |
+| [docs/crm-felder.md](docs/crm-felder.md) | Standardspalten für die Kundenlisten, Vorlage `crm-vorlage.csv` |
 
 © BEISNER DRUCK GmbH & Co. KG · Fortschritt und Leidenschaft seit 1924.

@@ -1,0 +1,47 @@
+# Spec: docs/specs/04-vertriebsauswertungen.md
+# Spiegel-Tabellen: werden NUR vom Befehl lector:sync beschrieben. Keine Controller zum Bearbeiten.
+# Auswertungs-Controller und Seiten danach mit Claude Code nach der Spec bauen.
+models:
+  LectorCustomer:
+    lector_id: string:64 unique
+    number: string:32 index
+    name: string:190 index
+    zip: string:10 nullable
+    city: string:120 nullable
+    country: string:2 default:DE
+    industry: string:120 nullable
+    rep_code: string:16 nullable index
+    status: string:32 default:aktiv
+    first_order_at: date nullable
+    last_order_at: date nullable index
+    lector_updated_at: timestamp nullable
+    synced_at: timestamp nullable
+    relationships:
+      hasMany: LectorRevenue, LectorContact
+      hasOne: CrmProfile
+
+  LectorRevenue:
+    lector_customer_id: id foreign:lector_customers onDelete:cascade
+    year: unsignedSmallInteger
+    month: unsignedTinyInteger
+    revenue_net: decimal:12,2
+    order_count: unsignedInteger default:0
+    rep_code: string:16 nullable index
+    timestamps: false
+    indexes:
+      - unique: lector_customer_id, year, month
+      - index: year, month
+
+  LectorContact:
+    lector_id: string:64 unique
+    lector_customer_id: id foreign:lector_customers onDelete:cascade
+    salutation: string:20 nullable
+    title: string:40 nullable
+    first_name: string:80 nullable
+    last_name: string:120
+    position: string:120 nullable
+    department: string:120 nullable
+    phone: string:40 nullable
+    mobile: string:40 nullable
+    email: string:190 nullable
+    active: boolean default:true

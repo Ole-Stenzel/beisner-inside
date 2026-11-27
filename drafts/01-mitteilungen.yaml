@@ -1,0 +1,25 @@
+# Spec: docs/specs/01-mitteilungen.md
+models:
+  Announcement:
+    title: string:150
+    body: text
+    category: enum:allgemein,produktion,vertrieb,personal,it default:allgemein
+    pinned: boolean default:false
+    publish_at: timestamp index
+    expires_at: timestamp nullable index
+    user_id: id foreign:users
+    relationships:
+      belongsToMany: Role
+      hasMany: AnnouncementRead
+
+  AnnouncementRead:
+    announcement_id: id foreign:announcements onDelete:cascade
+    user_id: id foreign:users onDelete:cascade
+    read_at: timestamp
+    timestamps: false
+    indexes:
+      - unique: announcement_id, user_id
+
+controllers:
+  Announcement:
+    resource: web

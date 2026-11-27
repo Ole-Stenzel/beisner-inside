@@ -4,7 +4,7 @@
 2. **Lokal starten:** Laravel Herd oder PHP 8.3+ mit Composer, dann `composer run setup`, `php artisan serve`.
 3. **Durchklicken:** mit den drei Testbenutzern anmelden und vergleichen, was jede Rolle sieht. Als „Jan-Ole Stenzel“ unter *Benutzer & Rechte* ein Recht ändern und im *Protokoll* nachsehen.
 4. **Tests laufen lassen:** `composer test` – alles muss grün sein.
-5. **Erste kleine Aufgabe** aus den Issues mit Label `einstieg` nehmen, Branch anlegen, Pull Request stellen.
+5. **Aufgaben** stehen in [aufgaben.md](aufgaben.md) – mit A0 beginnen. `scripts/issues-anlegen.sh` legt sie als GitHub-Issues an.
 
 ## Mit Claude arbeiten
 - Claude Code im Projektordner starten; Claude liest `CLAUDE.md` automatisch.

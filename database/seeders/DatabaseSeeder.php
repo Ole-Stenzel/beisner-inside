@@ -54,14 +54,15 @@ class DatabaseSeeder extends Seeder
         }
 
         $users = [
-            ['Jan-Ole Stenzel', 'ole@beisner.test', 'admin'],
-            ['Beispiel Vertrieb', 'vertrieb@beisner.test', 'vertrieb'],
-            ['Beispiel Produktion', 'produktion@beisner.test', 'produktion'],
+            ['Jan-Ole Stenzel', 'ole@beisner.test', 'admin', null],
+            ['Beispiel Vertrieb', 'vertrieb@beisner.test', 'vertrieb', 'V1'],
+            ['Beispiel Vertrieb Zwei', 'vertrieb2@beisner.test', 'vertrieb', 'V2'],
+            ['Beispiel Produktion', 'produktion@beisner.test', 'produktion', null],
         ];
 
-        foreach ($users as [$name, $email, $role]) {
+        foreach ($users as [$name, $email, $role, $rep]) {
             User::updateOrCreate(['email' => $email], [
-                'name' => $name, 'role_id' => Role::where('key', $role)->value('id'), 'active' => true,
+                'name' => $name, 'role_id' => Role::where('key', $role)->value('id'), 'rep_code' => $rep, 'active' => true,
             ]);
         }
     }

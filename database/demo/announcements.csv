@@ -1,0 +1,4 @@
+title,body,category,pinned,publish_at,expires_at,user_email,roles
+Willkommen bei BeisnerINSIDE 3.0,Dies ist eine Testmitteilung.,allgemein,1,2026-11-27 08:00:00,,ole@beisner.test,
+Wartung TiMaS am Samstag,Testmitteilung: Zeiterfassung von 8 bis 10 Uhr nicht erreichbar.,it,0,2026-11-26 12:00:00,2026-12-31 00:00:00,ole@beisner.test,
+Neue Schichtzeiten Drucksaal,Testmitteilung nur für die Produktion.,produktion,0,2026-11-25 07:00:00,,ole@beisner.test,produktion

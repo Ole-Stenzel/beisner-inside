@@ -1,0 +1,10 @@
+# Spec: docs/specs/00-einzelrechte.md
+# Nach dem Erzeugen: Pivot permission_user um granted_by (foreignId users, nullable) erweitern,
+# Gate 'recht' in AppServiceProvider, Seeder mit den vier Start-Rechten.
+models:
+  Permission:
+    key: string:80 unique
+    name: string:120
+    description: string:255 nullable
+    relationships:
+      belongsToMany: User

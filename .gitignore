@@ -20,3 +20,6 @@ npm-debug.log
 /database/*.sqlite-journal
 Thumbs.db
 .DS_Store
+
+# Blueprint
+/.blueprint

@@ -1,0 +1,31 @@
+customer_lector_id,user_email,happened_at,kind,subject,body,next_step,follow_up_at
+T00058,vertrieb@beisner.test,2026-03-03 10:00:00,telefonat,Messeplanung,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-04-02
+T00006,vertrieb@beisner.test,2026-04-22 10:00:00,mail,Mailing Frühjahr,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-05-06
+T00043,vertrieb@beisner.test,2026-03-28 10:00:00,besuch,Reklamation geklärt,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-04-27
+T00008,vertrieb@beisner.test,2026-05-15 10:00:00,mail,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-05-29
+T00066,vertrieb@beisner.test,2026-07-09 10:00:00,telefonat,Messeplanung,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-07-23
+T00139,vertrieb@beisner.test,2026-06-21 10:00:00,besuch,Mailing Frühjahr,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-09-19
+T00119,vertrieb@beisner.test,2026-05-10 10:00:00,mail,Mailing Frühjahr,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-05-24
+T00061,vertrieb@beisner.test,2026-10-24 10:00:00,besuch,Papiermuster übergeben,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-11-23
+T00035,vertrieb@beisner.test,2026-08-09 10:00:00,mail,Reklamation geklärt,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-11-07
+T00013,vertrieb@beisner.test,2026-04-26 10:00:00,telefonat,Reklamation geklärt,Testbericht – fiktiver Inhalt.,Muster nachreichen,2026-05-10
+T00053,vertrieb@beisner.test,2026-08-11 10:00:00,mail,Mailing Frühjahr,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-11-09
+T00008,vertrieb@beisner.test,2026-02-07 10:00:00,telefonat,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-03-09
+T00091,vertrieb@beisner.test,2026-04-14 10:00:00,telefonat,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-04-28
+T00032,vertrieb@beisner.test,2026-10-30 10:00:00,telefonat,Neuer Geschäftsbericht,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-11-29
+T00102,vertrieb@beisner.test,2026-03-21 10:00:00,telefonat,Papiermuster übergeben,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-04-04
+T00149,vertrieb@beisner.test,2026-04-14 10:00:00,mail,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,Muster nachreichen,2026-04-28
+T00137,vertrieb@beisner.test,2026-06-16 10:00:00,besuch,Neuer Geschäftsbericht,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-07-16
+T00034,vertrieb@beisner.test,2026-04-09 10:00:00,telefonat,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,,2026-05-09
+T00008,vertrieb@beisner.test,2026-06-22 10:00:00,besuch,Papiermuster übergeben,Testbericht – fiktiver Inhalt.,Muster nachreichen,2026-07-22
+T00139,vertrieb@beisner.test,2026-05-14 10:00:00,mail,Reklamation geklärt,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-08-12
+T00035,vertrieb@beisner.test,2026-03-24 10:00:00,besuch,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,Muster nachreichen,2026-04-07
+T00121,vertrieb@beisner.test,2026-08-27 10:00:00,telefonat,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-11-25
+T00006,vertrieb@beisner.test,2026-06-06 10:00:00,telefonat,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-06-20
+T00149,vertrieb@beisner.test,2026-09-17 10:00:00,mail,Mailing Frühjahr,Testbericht – fiktiver Inhalt.,Muster nachreichen,2026-10-17
+T00005,vertrieb@beisner.test,2026-09-06 10:00:00,besuch,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,In 3 Monaten nachfassen,2026-09-20
+T00102,vertrieb@beisner.test,2026-08-07 10:00:00,mail,Kalender 2027 besprochen,Testbericht – fiktiver Inhalt.,,2026-11-05
+T00131,vertrieb@beisner.test,2026-07-25 10:00:00,telefonat,Reklamation geklärt,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-10-23
+T00008,vertrieb@beisner.test,2026-02-08 10:00:00,mail,Messeplanung,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-05-09
+T00149,vertrieb@beisner.test,2026-03-03 10:00:00,mail,Neuer Geschäftsbericht,Testbericht – fiktiver Inhalt.,Angebot schicken,2026-03-17
+T00087,vertrieb@beisner.test,2026-07-22 10:00:00,telefonat,Messeplanung,Testbericht – fiktiver Inhalt.,,2026-08-21

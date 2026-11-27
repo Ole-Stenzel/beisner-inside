@@ -152,18 +152,27 @@ Jede Anbindung bekommt einen eigenen Ordner `app/Integrations/<System>/` mit ein
 
 ---
 
-## 8. Nicht tun
+## 8. Specs, Baupläne, Testdaten
+
+- **Vor jeder Funktion die Spec lesen** (`docs/specs/NN-*.md`). Die Spec ist maßgeblich; bei Widerspruch zur eigenen Idee: fragen.
+- Regeln heißen R1, R2 … – im Code als Kommentar referenzieren (`// Spec 04 R2`).
+- Jedes Prüfkriterium der Spec wird ein Test.
+- Baupläne in `drafts/` mit Blueprint erzeugen, danach an CLAUDE.md anpassen. Blueprint ist als Dev-Paket freigegeben.
+- Entwicklung und Tests mit `database/demo/` (`php artisan db:seed --class=DemoSeeder`). Die Testdaten nicht durch echte ersetzen.
+- Aufgabenreihenfolge: `docs/aufgaben.md`. Freigegebene Pakete: `laravel-shift/blueprint` (dev), `laravel/socialite`, `socialiteproviders/microsoft-azure`.
+
+## 9. Nicht tun
 
 - Schreibend auf LECTOR, TiMaS oder Prinect zugreifen – auch nicht „nur zum Testen“.
 - Die Testanmeldung (`BEISNER_TEST_LOGIN`) auf dem Server aktivieren.
-- Neue Pakete (`composer require`) oder externe Dienste ohne Rückfrage.
+- Neue Pakete (`composer require`) oder externe Dienste ohne Rückfrage – außer den in Abschnitt 8 freigegebenen.
 - Tests, Protokollierung, CSRF oder Rechteprüfungen abschalten, um schneller fertig zu werden.
 - Den JDF-Ausbau LECTOR ↔ Prinect, ein großes CRM-System oder automatische Bestellungen ohne Freigabe vorschlagen – diese Fragen sind entschieden.
 - Bestehende Migrationen ändern, die schon auf dem Server liefen.
 
 ---
 
-## 9. Begriffe
+## 10. Begriffe
 
 | Begriff | Bedeutung |
 |---|---|
@@ -174,3 +183,7 @@ Jede Anbindung bekommt einen eigenen Ordner `app/Integrations/<System>/` mit ein
 | Gate | zentrale Rechte-Regel in Laravel |
 | Seeder | Skript, das Startdaten einspielt |
 | PR | Pull Request – Änderungsvorschlag, den Ole freigibt |
+| Spec | Beschreibung einer Funktion in `docs/specs/` |
+| Blueprint | Laravel-Werkzeug, das aus einer YAML-Datei Code erzeugt |
+| Spiegel-Tabelle | lokale Kopie ausgewählter LECTOR-Daten, nur vom Abgleich beschrieben |
+| Einzelrecht | Recht für eine Person, unabhängig von ihrer Rolle |

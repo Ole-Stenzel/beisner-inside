@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'entra_oid', 'role_id', 'active', 'dashboard_layout', 'last_login_at'];
+    protected $fillable = ['name', 'email', 'entra_oid', 'role_id', 'rep_code', 'active', 'dashboard_layout', 'last_login_at'];
 
     protected $hidden = ['password', 'remember_token'];
 

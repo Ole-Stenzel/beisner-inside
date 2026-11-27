@@ -1,0 +1,54 @@
+# Spec: docs/specs/05-crm.md  –  setzt 00 und 04 voraus
+models:
+  CrmProfile:
+    lector_customer_id: id foreign:lector_customers onDelete:cascade unique
+    category: enum:A,B,C nullable
+    category_manual: boolean default:false
+    stage: enum:bestandskunde,akquise,marktplatz,ruhend,gesperrt default:bestandskunde index
+    owner_id: id foreign:users nullable
+    follow_up_at: date nullable index
+    consent_post: boolean default:false
+    consent_email: boolean default:false
+    consent_phone: boolean default:false
+    consent_source: string:120 nullable
+    consent_at: date nullable
+    blocked_reason: string:190 nullable
+    note: text nullable
+
+  VisitReport:
+    lector_customer_id: id foreign:lector_customers onDelete:cascade
+    lector_contact_id: id foreign:lector_contacts nullable
+    user_id: id foreign:users
+    happened_at: timestamp index
+    kind: enum:besuch,telefonat,mail,messe,video default:besuch
+    subject: string:190
+    body: text
+    next_step: string:255 nullable
+    follow_up_at: date nullable
+
+  Campaign:
+    name: string:150
+    kind: enum:post,mailing,messe,sonstiges default:post
+    status: enum:planung,versendet,abgeschlossen default:planung
+    planned_at: date nullable
+    sent_at: date nullable
+    description: text nullable
+    user_id: id foreign:users
+    relationships:
+      hasMany: CampaignTarget
+
+  CampaignTarget:
+    campaign_id: id foreign:campaigns onDelete:cascade
+    lector_customer_id: id foreign:lector_customers onDelete:cascade
+    lector_contact_id: id foreign:lector_contacts nullable
+    status: enum:geplant,versendet,reaktion,auftrag,abgemeldet default:geplant
+    responded_at: date nullable
+    note: string:255 nullable
+    indexes:
+      - unique: campaign_id, lector_customer_id, lector_contact_id
+
+controllers:
+  VisitReport:
+    resource: web
+  Campaign:
+    resource: web

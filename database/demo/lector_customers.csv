@@ -1,0 +1,151 @@
+lector_id,number,name,zip,city,country,industry,rep_code,status,first_order_at,last_order_at
+T00001,90001,Hafenkante Bäckerei GmbH,21423,Winsen (Luhe),DE,Lebensmittel,V4,aktiv,2021-02-01,2025-06-01
+T00002,90002,Mühlenbach Immobilien OHG,21244,Buchholz in der Nordheide,DE,Immobilien,V2,aktiv,2021-01-01,2026-11-01
+T00003,90003,Elbstrand Kaffeerösterei e. V.,27356,Rotenburg (Wümme),DE,Lebensmittel,V1,aktiv,2021-02-01,2026-10-01
+T00004,90004,Birkengrund Brauerei e. V.,30159,Hannover,DE,Lebensmittel,V4,aktiv,2021-01-01,2026-11-01
+T00005,90005,Teufelsmoor Bäckerei e. V.,28195,Bremen,DE,Lebensmittel,V1,aktiv,2021-01-01,2026-11-01
+T00006,90006,Mühlenbach Sportverein GmbH & Co. KG,27356,Rotenburg (Wümme),DE,Non-Profit,V1,aktiv,2021-01-01,2025-03-01
+T00007,90007,Hafenkante Bäckerei OHG,21682,Stade,DE,Lebensmittel,V3,aktiv,2021-02-01,2026-11-01
+T00008,90008,Möwenstein Klinikbedarf OHG,27356,Rotenburg (Wümme),DE,Gesundheit,V1,aktiv,2021-01-01,2026-10-01
+T00009,90009,Möwenstein Maschinenbau AG,28195,Bremen,DE,Industrie,V4,aktiv,2021-03-01,2026-11-01
+T00010,90010,Heidekraut Bäckerei AG,28195,Bremen,DE,Lebensmittel,V4,aktiv,2021-02-01,2026-11-01
+T00011,90011,Heidekraut Brauerei GmbH,21423,Winsen (Luhe),DE,Lebensmittel,V3,aktiv,2026-04-01,2026-11-01
+T00012,90012,Wümmetal Kunstverlag KG,21335,Lüneburg,DE,Verlage,V4,aktiv,2021-01-01,2026-11-01
+T00013,90013,Fischerhude Brauerei KG,20095,Hamburg,DE,Lebensmittel,V1,aktiv,2021-01-01,2026-11-01
+T00014,90014,Ostwind Spielwaren GmbH,30159,Hannover,DE,Handel,V1,aktiv,2021-01-01,2026-10-01
+T00015,90015,Birkengrund Kaffeerösterei AG,28195,Bremen,DE,Lebensmittel,V3,aktiv,2021-03-01,2026-11-01
+T00016,90016,Wümmetal Agentur OHG,29614,Soltau,DE,Agenturen,V3,aktiv,2021-01-01,2026-11-01
+T00017,90017,Wümmetal Gartenbau GmbH,21682,Stade,DE,Handwerk,V2,aktiv,2021-01-01,2026-10-01
+T00018,90018,Seewind Stiftung OHG,27356,Rotenburg (Wümme),DE,Non-Profit,V4,aktiv,2021-02-01,2026-11-01
+T00019,90019,Sandkrug Kaffeerösterei AG,21218,Seevetal,DE,Lebensmittel,V2,aktiv,2026-04-01,2026-11-01
+T00020,90020,Alsterblick Akademie GmbH & Co. KG,21073,Hamburg,DE,Bildung,V2,aktiv,2021-02-01,2026-11-01
+T00021,90021,Alsterblick Gartenbau KG,20095,Hamburg,DE,Handwerk,V4,aktiv,2021-01-01,2026-11-01
+T00022,90022,Alsterblick Gartenbau GmbH & Co. KG,21682,Stade,DE,Handwerk,V4,aktiv,2021-02-01,2026-11-01
+T00023,90023,Kranichfeld Gartenbau KG,21218,Seevetal,DE,Handwerk,V3,aktiv,2021-02-01,2026-11-01
+T00024,90024,Hanseblick Reisen e. V.,21423,Winsen (Luhe),DE,Tourismus,V1,aktiv,2021-01-01,2026-11-01
+T00025,90025,Eichenhain Spielwaren OHG,20095,Hamburg,DE,Handel,V2,aktiv,2021-01-01,2026-08-01
+T00026,90026,Kranichfeld Sportverein GmbH,21423,Winsen (Luhe),DE,Non-Profit,V3,aktiv,2021-01-01,2026-10-01
+T00027,90027,Kranichfeld Maschinenbau GmbH & Co. KG,21335,Lüneburg,DE,Industrie,V4,aktiv,2021-02-01,2026-11-01
+T00028,90028,Mühlenbach Verlag AG,21218,Seevetal,DE,Verlage,V2,aktiv,2021-02-01,2026-11-01
+T00029,90029,Birkengrund Verlag AG,24103,Kiel,DE,Verlage,V1,aktiv,2021-02-01,2026-11-01
+T00030,90030,Wümmetal Immobilien OHG,21218,Seevetal,DE,Immobilien,V2,aktiv,2021-01-01,2026-11-01
+T00031,90031,Ostwind Akademie e. V.,27356,Rotenburg (Wümme),DE,Bildung,V3,aktiv,2021-01-01,2026-11-01
+T00032,90032,Elbstrand Akademie GmbH,30159,Hannover,DE,Bildung,V1,aktiv,2021-02-01,2026-11-01
+T00033,90033,Kranichfeld Brauerei OHG,21423,Winsen (Luhe),DE,Lebensmittel,V4,aktiv,2021-01-01,2026-10-01
+T00034,90034,Fischerhude Gartenbau GmbH & Co. KG,21423,Winsen (Luhe),DE,Handwerk,V1,aktiv,2021-02-01,2026-11-01
+T00035,90035,Nordlicht Akademie OHG,21244,Buchholz in der Nordheide,DE,Bildung,V1,aktiv,2021-01-01,2026-10-01
+T00036,90036,Fischerhude Weinhandel OHG,21244,Buchholz in der Nordheide,DE,Handel,V1,aktiv,2021-03-01,2026-07-01
+T00037,90037,Kranichfeld Kaffeerösterei AG,21682,Stade,DE,Lebensmittel,V2,aktiv,2021-01-01,2025-06-01
+T00038,90038,Hanseblick Immobilien e. V.,21073,Hamburg,DE,Immobilien,V2,aktiv,2021-01-01,2026-10-01
+T00039,90039,Seewind Agentur GmbH & Co. KG,23552,Lübeck,DE,Agenturen,V3,aktiv,2021-01-01,2025-06-01
+T00040,90040,Deichgraf Bäckerei GmbH,21244,Buchholz in der Nordheide,DE,Lebensmittel,V4,aktiv,2021-03-01,2026-11-01
+T00041,90041,Teufelsmoor Reisen AG,21335,Lüneburg,DE,Tourismus,V3,aktiv,2021-02-01,2026-11-01
+T00042,90042,Deichgraf Reisen GmbH,21218,Seevetal,DE,Tourismus,V4,aktiv,2021-01-01,2026-11-01
+T00043,90043,Sandkrug Maschinenbau GmbH & Co. KG,30159,Hannover,DE,Industrie,V1,aktiv,2021-02-01,2026-09-01
+T00044,90044,Heidekraut Immobilien AG,21335,Lüneburg,DE,Immobilien,V4,aktiv,2021-01-01,2026-11-01
+T00045,90045,Heidekraut Kaffeerösterei OHG,28195,Bremen,DE,Lebensmittel,V2,aktiv,2026-03-01,2026-10-01
+T00046,90046,Seewind Gartenbau GmbH,21335,Lüneburg,DE,Handwerk,V1,aktiv,2021-01-01,2025-06-01
+T00047,90047,Fischerhude Kaffeerösterei e. V.,21244,Buchholz in der Nordheide,DE,Lebensmittel,V2,aktiv,2021-01-01,2026-10-01
+T00048,90048,Teufelsmoor Immobilien GmbH,21073,Hamburg,DE,Immobilien,V2,aktiv,2021-01-01,2026-11-01
+T00049,90049,Alsterblick Spielwaren e. V.,21218,Seevetal,DE,Handel,V4,aktiv,2026-03-01,2026-11-01
+T00050,90050,Heidekraut Logistik e. V.,28195,Bremen,DE,Logistik,V1,aktiv,2021-01-01,2026-11-01
+T00051,90051,Ostwind Reisen GmbH & Co. KG,21614,Buxtehude,DE,Tourismus,V2,aktiv,2021-03-01,2026-11-01
+T00052,90052,Kranichfeld Kunstverlag KG,21335,Lüneburg,DE,Verlage,V3,aktiv,2021-02-01,2026-11-01
+T00053,90053,Seewind Immobilien GmbH,21244,Buchholz in der Nordheide,DE,Immobilien,V1,aktiv,2021-01-01,2026-11-01
+T00054,90054,Sandkrug Bäckerei OHG,28195,Bremen,DE,Lebensmittel,V2,aktiv,2021-01-01,2026-11-01
+T00055,90055,Nordlicht Verlag e. V.,21244,Buchholz in der Nordheide,DE,Verlage,V4,aktiv,2021-01-01,2026-11-01
+T00056,90056,Heidekraut Gartenbau OHG,21682,Stade,DE,Handwerk,V4,aktiv,2021-01-01,2026-11-01
+T00057,90057,Teufelsmoor Bauträger GmbH & Co. KG,21218,Seevetal,DE,Immobilien,V3,aktiv,2021-01-01,2026-10-01
+T00058,90058,Teufelsmoor Kunstverlag e. V.,20095,Hamburg,DE,Verlage,V1,aktiv,2021-01-01,2026-11-01
+T00059,90059,Teufelsmoor Bauträger e. V.,21218,Seevetal,DE,Immobilien,V2,aktiv,2021-01-01,2026-11-01
+T00060,90060,Deichgraf Akademie KG,21614,Buxtehude,DE,Bildung,V4,aktiv,2021-01-01,2026-09-01
+T00061,90061,Elbstrand Brauerei GmbH & Co. KG,28195,Bremen,DE,Lebensmittel,V1,aktiv,2021-01-01,2026-11-01
+T00062,90062,Heidekraut Brauerei KG,21335,Lüneburg,DE,Lebensmittel,V3,aktiv,2021-01-01,2026-11-01
+T00063,90063,Alsterblick Reisen GmbH,23552,Lübeck,DE,Tourismus,V3,aktiv,2021-01-01,2026-11-01
+T00064,90064,Kranichfeld Möbelwerk OHG,21614,Buxtehude,DE,Industrie,V1,aktiv,2021-01-01,2026-09-01
+T00065,90065,Heidekraut Kaffeerösterei AG,21073,Hamburg,DE,Lebensmittel,V2,aktiv,2021-01-01,2025-04-01
+T00066,90066,Hanseblick Stiftung GmbH,21073,Hamburg,DE,Non-Profit,V1,aktiv,2021-04-01,2026-11-01
+T00067,90067,Lindenhof Spielwaren OHG,21335,Lüneburg,DE,Handel,V4,aktiv,2021-02-01,2025-05-01
+T00068,90068,Teufelsmoor Verlag GmbH,21244,Buchholz in der Nordheide,DE,Verlage,V4,aktiv,2021-02-01,2026-11-01
+T00069,90069,Sandkrug Sportverein KG,29614,Soltau,DE,Non-Profit,V3,aktiv,2021-01-01,2026-11-01
+T00070,90070,Elbstrand Möbelwerk GmbH,21614,Buxtehude,DE,Industrie,V3,aktiv,2021-01-01,2026-11-01
+T00071,90071,Birkengrund Reisen OHG,24103,Kiel,DE,Tourismus,V3,aktiv,2021-01-01,2026-11-01
+T00072,90072,Lindenhof Immobilien GmbH,21423,Winsen (Luhe),DE,Immobilien,V3,aktiv,2026-04-01,2026-11-01
+T00073,90073,Teufelsmoor Kosmetik GmbH,27356,Rotenburg (Wümme),DE,Handel,V2,aktiv,2021-01-01,2026-11-01
+T00074,90074,Nordlicht Möbelwerk OHG,21255,Tostedt,DE,Industrie,V4,aktiv,2021-02-01,2026-10-01
+T00075,90075,Eichenhain Agentur GmbH & Co. KG,29614,Soltau,DE,Agenturen,V3,aktiv,2021-01-01,2026-11-01
+T00076,90076,Heidekraut Reisen GmbH,21335,Lüneburg,DE,Tourismus,V2,aktiv,2026-03-01,2026-11-01
+T00077,90077,Lindenhof Agentur OHG,21614,Buxtehude,DE,Agenturen,V4,aktiv,2026-03-01,2026-11-01
+T00078,90078,Hafenkante Möbelwerk GmbH,21218,Seevetal,DE,Industrie,V3,aktiv,2021-01-01,2026-11-01
+T00079,90079,Seewind Immobilien KG,21244,Buchholz in der Nordheide,DE,Immobilien,V4,aktiv,2021-04-01,2026-11-01
+T00080,90080,Alsterblick Maschinenbau e. V.,21423,Winsen (Luhe),DE,Industrie,V1,aktiv,2021-03-01,2025-06-01
+T00081,90081,Eichenhain Bauträger AG,21423,Winsen (Luhe),DE,Immobilien,V2,aktiv,2021-01-01,2026-11-01
+T00082,90082,Moorkate Verlag OHG,21255,Tostedt,DE,Verlage,V3,aktiv,2026-03-01,2026-11-01
+T00083,90083,Mühlenbach Stiftung AG,21218,Seevetal,DE,Non-Profit,V2,aktiv,2021-01-01,2026-11-01
+T00084,90084,Birkengrund Agentur GmbH & Co. KG,21682,Stade,DE,Agenturen,V2,aktiv,2021-01-01,2026-10-01
+T00085,90085,Fischerhude Agentur GmbH,29614,Soltau,DE,Agenturen,V3,aktiv,2021-01-01,2026-11-01
+T00086,90086,Wümmetal Bäckerei AG,20095,Hamburg,DE,Lebensmittel,V3,aktiv,2021-03-01,2026-11-01
+T00087,90087,Fischerhude Kosmetik AG,20095,Hamburg,DE,Handel,V1,aktiv,2021-01-01,2026-11-01
+T00088,90088,Möwenstein Gartenbau GmbH & Co. KG,21682,Stade,DE,Handwerk,V2,aktiv,2021-01-01,2026-11-01
+T00089,90089,Deichgraf Klinikbedarf e. V.,24103,Kiel,DE,Gesundheit,V3,aktiv,2021-02-01,2026-10-01
+T00090,90090,Nordlicht Logistik OHG,23552,Lübeck,DE,Logistik,V2,aktiv,2021-01-01,2026-11-01
+T00091,90091,Seewind Bäckerei KG,21218,Seevetal,DE,Lebensmittel,V1,aktiv,2021-01-01,2026-11-01
+T00092,90092,Fischerhude Stiftung KG,21255,Tostedt,DE,Non-Profit,V4,aktiv,2021-02-01,2026-11-01
+T00093,90093,Hafenkante Sportverein GmbH & Co. KG,27356,Rotenburg (Wümme),DE,Non-Profit,V1,aktiv,2021-02-01,2026-09-01
+T00094,90094,Teufelsmoor Möbelwerk AG,21423,Winsen (Luhe),DE,Industrie,V1,aktiv,2021-01-01,2026-11-01
+T00095,90095,Hanseblick Verlag GmbH & Co. KG,30159,Hannover,DE,Verlage,V2,aktiv,2021-01-01,2026-11-01
+T00096,90096,Deichgraf Kosmetik OHG,21255,Tostedt,DE,Handel,V4,aktiv,2026-05-01,2026-10-01
+T00097,90097,Seewind Gartenbau e. V.,27356,Rotenburg (Wümme),DE,Handwerk,V2,aktiv,2026-03-01,2026-11-01
+T00098,90098,Kranichfeld Sportverein GmbH & Co. KG,21073,Hamburg,DE,Non-Profit,V2,aktiv,2026-03-01,2026-10-01
+T00099,90099,Teufelsmoor Spielwaren OHG,29614,Soltau,DE,Handel,V4,aktiv,2021-01-01,2026-11-01
+T00100,90100,Mühlenbach Kunstverlag AG,21255,Tostedt,DE,Verlage,V2,aktiv,2021-01-01,2026-11-01
+T00101,90101,Lindenhof Klinikbedarf e. V.,24103,Kiel,DE,Gesundheit,V3,aktiv,2021-01-01,2026-10-01
+T00102,90102,Lindenhof Stiftung e. V.,28195,Bremen,DE,Non-Profit,V1,aktiv,2021-01-01,2026-11-01
+T00103,90103,Deichgraf Sportverein GmbH,21682,Stade,DE,Non-Profit,V3,aktiv,2021-01-01,2026-09-01
+T00104,90104,Fischerhude Kunstverlag GmbH,23552,Lübeck,DE,Verlage,V4,aktiv,2021-02-01,2026-11-01
+T00105,90105,Birkengrund Stiftung GmbH & Co. KG,21682,Stade,DE,Non-Profit,V1,aktiv,2021-05-01,2026-11-01
+T00106,90106,Mühlenbach Verlag GmbH & Co. KG,21614,Buxtehude,DE,Verlage,V2,aktiv,2021-01-01,2026-10-01
+T00107,90107,Eichenhain Stiftung AG,21218,Seevetal,DE,Non-Profit,V2,aktiv,2021-01-01,2026-10-01
+T00108,90108,Sandkrug Verlag GmbH & Co. KG,21614,Buxtehude,DE,Verlage,V1,aktiv,2021-02-01,2025-04-01
+T00109,90109,Wümmetal Bäckerei KG,21614,Buxtehude,DE,Lebensmittel,V4,aktiv,2021-01-01,2025-06-01
+T00110,90110,Fischerhude Möbelwerk KG,20095,Hamburg,DE,Industrie,V2,aktiv,2021-01-01,2026-11-01
+T00111,90111,Sandkrug Stiftung GmbH,24103,Kiel,DE,Non-Profit,V4,aktiv,2021-01-01,2026-11-01
+T00112,90112,Fischerhude Stiftung AG,21244,Buchholz in der Nordheide,DE,Non-Profit,V1,aktiv,2021-02-01,2026-11-01
+T00113,90113,Birkengrund Klinikbedarf AG,21423,Winsen (Luhe),DE,Gesundheit,V2,aktiv,2026-03-01,2026-10-01
+T00114,90114,Fischerhude Möbelwerk e. V.,21335,Lüneburg,DE,Industrie,V4,aktiv,2021-01-01,2026-11-01
+T00115,90115,Seewind Bauträger AG,21255,Tostedt,DE,Immobilien,V4,aktiv,2021-01-01,2025-06-01
+T00116,90116,Lindenhof Kunstverlag KG,21073,Hamburg,DE,Verlage,V1,aktiv,2021-01-01,2026-10-01
+T00117,90117,Ostwind Klinikbedarf AG,21244,Buchholz in der Nordheide,DE,Gesundheit,V4,aktiv,2021-01-01,2026-11-01
+T00118,90118,Sandkrug Immobilien KG,21255,Tostedt,DE,Immobilien,V3,aktiv,2021-01-01,2025-06-01
+T00119,90119,Moorkate Akademie GmbH & Co. KG,21335,Lüneburg,DE,Bildung,V1,aktiv,2021-03-01,2026-11-01
+T00120,90120,Kranichfeld Verlag e. V.,21423,Winsen (Luhe),DE,Verlage,V2,aktiv,2021-01-01,2025-04-01
+T00121,90121,Wümmetal Reisen GmbH,20095,Hamburg,DE,Tourismus,V1,aktiv,2021-01-01,2026-11-01
+T00122,90122,Moorkate Bauträger KG,21255,Tostedt,DE,Immobilien,V4,aktiv,2021-02-01,2026-07-01
+T00123,90123,Mühlenbach Bäckerei OHG,21614,Buxtehude,DE,Lebensmittel,V2,aktiv,2021-01-01,2025-06-01
+T00124,90124,Heidekraut Klinikbedarf GmbH,29614,Soltau,DE,Gesundheit,V3,aktiv,2021-01-01,2026-10-01
+T00125,90125,Wümmetal Bäckerei e. V.,20095,Hamburg,DE,Lebensmittel,V2,aktiv,2021-01-01,2026-11-01
+T00126,90126,Möwenstein Verlag GmbH & Co. KG,21682,Stade,DE,Verlage,V4,aktiv,2021-01-01,2026-11-01
+T00127,90127,Hanseblick Sportverein OHG,21335,Lüneburg,DE,Non-Profit,V4,aktiv,2021-01-01,2026-11-01
+T00128,90128,Seewind Brauerei KG,30159,Hannover,DE,Lebensmittel,V1,aktiv,2021-01-01,2026-08-01
+T00129,90129,Teufelsmoor Akademie GmbH,23552,Lübeck,DE,Bildung,V4,aktiv,2021-02-01,2026-11-01
+T00130,90130,Teufelsmoor Reisen OHG,24103,Kiel,DE,Tourismus,V4,aktiv,2021-02-01,2026-11-01
+T00131,90131,Wümmetal Verlag GmbH,21218,Seevetal,DE,Verlage,V1,aktiv,2021-03-01,2026-11-01
+T00132,90132,Wümmetal Weinhandel GmbH & Co. KG,21423,Winsen (Luhe),DE,Handel,V2,aktiv,2021-01-01,2025-06-01
+T00133,90133,Nordlicht Reisen AG,21682,Stade,DE,Tourismus,V2,aktiv,2021-02-01,2026-11-01
+T00134,90134,Hafenkante Möbelwerk AG,27356,Rotenburg (Wümme),DE,Industrie,V2,aktiv,2021-02-01,2026-11-01
+T00135,90135,Eichenhain Spielwaren KG,21218,Seevetal,DE,Handel,V4,aktiv,2021-01-01,2026-10-01
+T00136,90136,Hanseblick Gartenbau e. V.,21614,Buxtehude,DE,Handwerk,V4,aktiv,2021-01-01,2026-10-01
+T00137,90137,Birkengrund Gartenbau GmbH & Co. KG,24103,Kiel,DE,Handwerk,V1,aktiv,2021-01-01,2026-11-01
+T00138,90138,Seewind Verlag e. V.,27356,Rotenburg (Wümme),DE,Verlage,V4,aktiv,2021-01-01,2026-11-01
+T00139,90139,Alsterblick Klinikbedarf KG,21218,Seevetal,DE,Gesundheit,V1,aktiv,2021-03-01,2026-11-01
+T00140,90140,Sandkrug Reisen OHG,29614,Soltau,DE,Tourismus,V4,aktiv,2021-01-01,2026-10-01
+T00141,90141,Seewind Kunstverlag GmbH & Co. KG,21255,Tostedt,DE,Verlage,V2,aktiv,2021-01-01,2026-11-01
+T00142,90142,Kranichfeld Verlag GmbH,21255,Tostedt,DE,Verlage,V4,aktiv,2021-02-01,2026-11-01
+T00143,90143,Mühlenbach Brauerei KG,21682,Stade,DE,Lebensmittel,V2,aktiv,2021-03-01,2026-11-01
+T00144,90144,Kranichfeld Weinhandel OHG,27356,Rotenburg (Wümme),DE,Handel,V2,aktiv,2021-01-01,2026-11-01
+T00145,90145,Birkengrund Logistik KG,21073,Hamburg,DE,Logistik,V4,aktiv,2021-03-01,2026-11-01
+T00146,90146,Ostwind Brauerei OHG,21218,Seevetal,DE,Lebensmittel,V2,aktiv,2021-01-01,2026-10-01
+T00147,90147,Alsterblick Klinikbedarf GmbH,27356,Rotenburg (Wümme),DE,Gesundheit,V2,aktiv,2021-03-01,2026-11-01
+T00148,90148,Eichenhain Gartenbau OHG,27356,Rotenburg (Wümme),DE,Handwerk,V4,aktiv,2021-01-01,2026-10-01
+T00149,90149,Ostwind Logistik AG,27356,Rotenburg (Wümme),DE,Logistik,V1,aktiv,2021-01-01,2026-11-01
+T00150,90150,Mühlenbach Kunstverlag OHG,21244,Buchholz in der Nordheide,DE,Verlage,V2,aktiv,2021-02-01,2026-10-01
