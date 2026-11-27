@@ -12,7 +12,7 @@ Die drei Werkzeuge sofort aus BeisnerINSIDE erreichbar machen – ohne Programmi
 
 ## Umsetzung
 1. **Papierlager** (`papier`): Web-Link auf die Papierlager-Seite im Firmennetz (Pfad/Adresse von CSB).
-2. **Papierpreise** (`papierpreise`): Web-Link auf `Papierpreise.html`. Zusätzlich eine **Schnellsuche direkt in der Kachel**: Suchfeld + Menge + Einheit → öffnet `Papierpreise.html?q=…&menge=…&einheit=kg`. Parameter laut Anleitung: `q, menge, einheit (kg, t, bogen, pal), g, format, lieferant, tab`.
+2. **Papierpreise** (`papierpreise`): Web-Link auf `Papierpreise.html`. Zusätzlich eine **Schnellsuche direkt in der Kachel**: Suchfeld + Menge + Einheit → öffnet `Papierpreise.html?q=…&menge=…&einheit=bogen` (**Bogen zuerst**, kg ist selten). Parameter laut Anleitung: `q, menge, einheit (kg, t, bogen, pal), g, format, lieferant, tab`.
 3. **Prinect Workflow** (`prinect`): Link auf die Lese-Ansicht des Prinect Cockpits (Adresse/Start von PTR klären). Freigabe nur für Rollen Produktion, Arbeitsvorbereitung/Vorstufe, Geschäftsführung.
 
 ## Technik

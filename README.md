@@ -26,7 +26,7 @@ BeisnerINSIDE ist das Dach über mehreren Teilprojekten. Einige laufen schon als
 |---|---|---|---|
 | **BeisnerDASHBOARD** | Startseite, Menü nach Rollen, Favoriten, Schnellstart | 2.2 im Browser · **3.0 = dieses Repository** | Kern der Plattform |
 | **BeisnerPAPERSTOCK** | Papierlager durchsuchen: Gattung, Grammatur, Format, Großhändler, Datenblatt | Vorschau v9, Paket fürs Firmennetz | Link, später Modul mit Bestellvorschlag |
-| **BeisnerPAPERPRICES** | Einkaufspreise für Papier, Fakturapreis je 100 kg | 2.2 · Basispreise ab 16.10.2026 | Kachel mit Schnellsuche |
+| **BeisnerPAPERPRICES** | Einkaufspreise für Papier, Fakturapreis je 100 kg | 2.3 · Basispreise ab 16.10.2026 | Kachel mit Schnellsuche |
 | **BeisnerCRM** | Mini-CRM: Kunden, Kampagnen, Recherche vor Terminen | 2.1 | Kunden nur aus LECTOR, später eigenes Modul |
 | **BeisnerTIME** | Zeiterfassung TiMaS anbinden | Konzept fertig, Lizenz offen | Anwesenheit, Tageszettel Vorstufe, Terminals Buchbinderei |
 | **BeisnerPROMPT** | Werkbank für gute KI-Prompts | läuft | verlinkt unter KI-Werkzeuge |

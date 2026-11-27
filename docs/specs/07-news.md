@@ -11,7 +11,10 @@ Ein kurzer Branchenüberblick im Dashboard: morgens zum Einstieg, Aktualisierung
 
 ## Quellen
 - **Hauptquellen: print.de und Deutscher Drucker.**
-- Weitere nach Freigabe durch Ole (Hersteller-Pressemitteilungen, international).
+- Außerdem: **EUWID** (Papier- und Zellstoffmarkt), **drupa**, Papierhersteller (Sappi, UPM, Fedrigoni, Burgo u. a.).
+- **Beobachtung:** Wettbewerber und Druckereien aus den Druck&Medien Awards – nur Betriebe im Format 70×100 (Bogenoffset); Display- und Siebdruckbetriebe sind nicht relevant.
+- Weitere Quellen nach Freigabe durch Ole.
+- Das Instagram-Konto von BEISNER DRUCK bekommt **keine** Verbindung zu BeisnerNEWS.
 
 ## Technik (Vorschlag)
 - Nur **öffentliche Newsfeeds (RSS)** oder Seiten, deren Nutzung erlaubt ist; Nutzungsbedingungen je Quelle prüfen.

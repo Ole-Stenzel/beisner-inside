@@ -36,12 +36,12 @@ BeisnerINSIDE ist das Dach. Die Teilprojekte entstehen teils als eigenständige 
 |---|---|---|---|
 | **BeisnerDASHBOARD** | Oberfläche von BeisnerINSIDE: Menü nach Rollen, Kacheln, Favoriten, Schnellstart | 2.2 als HTML-Datei, **3.0 = dieses Repository** | Kern – alles andere hängt sich hier ein |
 | **BeisnerPAPERSTOCK** | Papierdatenbank: Suche in der Lager-Excel (Gattung, Grammatur, Format, Großhändler, Datenblatt) | Vorschau v9, Intranet-Paket | zuerst als Link, später eigenes Modul mit Bestellvorschlag |
-| **BeisnerPAPERPRICES** | Papierpreise: Basispreise mehrerer Lieferanten, Fakturapreis je 100 kg | 2.2, Basispreise ab 16.10.2026, Dashboard-Kachel mit Schnellsuche | zuerst als Link/Kachel, Optik und Suche wie PAPERSTOCK |
+| **BeisnerPAPERPRICES** | Papierpreise: Basispreise mehrerer Lieferanten, Fakturapreis je 100 kg | 2.3, Basispreise ab 16.10.2026, Mengen zuerst in Bogen, Dashboard-Kachel mit Schnellsuche | zuerst als Link/Kachel, Optik und Suche wie PAPERSTOCK |
 | **BeisnerCRM** | Mini-CRM für den Vertrieb: Kunden, Kampagnen, Recherche, Import | 2.1 in Claude | Kundendaten **nur aus LECTOR**, später Modul hier |
 | **BeisnerTIME** | Anbindung der Zeiterfassung TiMaS | Recherche und Rechtekonzept fertig | Phase 3: Anwesenheit, Tageszettel, Terminals |
 | **BeisnerPROMPT** | Werkbank für KI-Prompts | läuft, im Dashboard verlinkt | bleibt verlinktes Werkzeug |
 | **BeisnerSOCIALMEDIA** | Texte für LinkedIn, Facebook, Instagram – nur Copy-Paste, kein direktes Posten | läuft | verlinktes Werkzeug |
-| **BeisnerNEWS** | Branchen-News kompakt: morgens, mittags, gegen 16 Uhr | Idee, Details offen | geplante Kachel/Modul |
+| **BeisnerNEWS** | Branchen-News kompakt: morgens, mittags, gegen 16 Uhr | Idee: print.de, Deutscher Drucker, EUWID, drupa, Papierhersteller, Wettbewerber 70×100 | geplante Kachel/Modul |
 | **Prinect-Anbindung** | Auftrags- und Maschinenstatus aus Heidelberg Prinect | Fragen an Heidelberg offen | zuerst Link auf die Lese-Ansicht, später Prinect API |
 
 Nicht Teil von BeisnerINSIDE: **BeisnerCALENDAR** (Prüfung von Kalendarien) – eigenes Werkzeug.
