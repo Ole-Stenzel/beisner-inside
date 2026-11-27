@@ -1,0 +1,16 @@
+# Webserver vor BeisnerINSIDE.
+# Im Firmennetz mit internem Zertifikat (HTTPS), siehe docs/server.md.
+{$SITE_ADDRESS::80} {
+	root * /var/www/html/public
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	php_fastcgi app:9000
+	file_server
+}
