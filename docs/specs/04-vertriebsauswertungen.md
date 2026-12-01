@@ -5,7 +5,7 @@
 | Teilprojekt | BeisnerINSIDE / Vertrieb |
 | Phase | 2 (Entwicklung mit Testdaten sofort möglich) |
 | Bauplan | `drafts/04-lector-spiegel.yaml` |
-| Status | Entwurf 27.11.2026 – Feldzuordnung LECTOR offen |
+| Status | Entwurf, ergänzt 01.12.2026 – Zuordnung: [../lector-schema/mapping.md](../lector-schema/mapping.md) |
 
 ## Ziel
 LECTOR liefert nur einfache Exporte. Der Vertrieb und die Geschäftsführung bekommen auf Knopfdruck: Wer kauft mehr, wer weniger, wer gar nicht mehr – je Kunde, Vertreter und Zeitraum. **Der größte Hebel des Projekts.**
@@ -17,6 +17,11 @@ LECTOR (SQL, nur lesen) ──► lector:sync (alle 15 Min. Kunden, nachts Umsä
 - Auswertungen fragen **nie direkt** LECTOR ab, sondern die Spiegel-Tabellen – schnell und ohne LECTOR zu belasten.
 - Nur die Felder, die gebraucht werden. Umsätze **verdichtet je Kunde und Monat**, keine einzelnen Rechnungen.
 - Die Übersetzung LECTOR-Feld → Spiegel-Feld steht an **einer** Stelle: `app/Integrations/Lector/Mapping.php` (Vorlage: `docs/lector-schema/`).
+
+## Quelle in LECTOR (Stand 01.12.2026)
+- Kunden aus `BI_KUNDEN`, Umsätze aus `BI_UMSATZ` (Stornos raus, Gutschriften negativ), Aufträge aus `BI_VORGANG`, Positionen aus `BI_VORGANGPOS`.
+- Daten ab 2022. Vertreter: Kundenstamm (`VERTRETERID`) für die Kundensicht, **Vertreter 3** (Hauptprovisionsempfänger) für die Leistung je Vertreter – **Entscheidung offen**.
+- Zusätzlich möglich und gewünscht: **Angebot → Auftrag** (Quote je Vertreter/Kunde, aus `BI_KUNDEN_STATISTIK` bzw. `BI_VORGANG`) und **Umsatz je Produktgruppe** (`PRODUKTGRUPPEN`, 30 Gruppen).
 
 ## Wer darf was
 | | sieht |
@@ -61,6 +66,8 @@ LECTOR (SQL, nur lesen) ──► lector:sync (alle 15 Min. Kunden, nachts Umsä
 | `/vertrieb/warnliste` | **Rückgang** (> 20 % unter Vorjahr), **eingeschlafen** (kein Auftrag seit 12 Monaten, vorher Kunde), **neu** (erster Auftrag in 12 Monaten) |
 | `/vertrieb/abc` | ABC-Analyse: A = Kunden mit 80 % des Umsatzes, B = nächste 15 %, C = Rest |
 | `/vertrieb/vertreter` | Umsatz je Vertreter (nur mit Recht) |
+| `/vertrieb/angebote` | Anfragen/Angebote vs. Aufträge, Quote je Vertreter und Monat |
+| `/vertrieb/produktgruppen` | Umsatz und Aufträge je Produktgruppe, Jahr vs. Vorjahr |
 | Export | jede Tabelle als Excel/CSV (nur, was man sehen darf) |
 
 ## Regeln
@@ -82,6 +89,6 @@ LECTOR (SQL, nur lesen) ──► lector:sync (alle 15 Min. Kunden, nachts Umsä
 Deckungsbeiträge, Kalkulationsdaten, einzelne Rechnungen, Schreiben in LECTOR.
 
 ## Offene Fragen
-- LECTOR-Tabellen und -Felder (Abfrage `docs/lector-schema/`)
-- Wie sind Vertreter in LECTOR hinterlegt (Kürzel, Nummer)?
-- Umsatz = fakturiert oder Auftragseingang? (Vorschlag: fakturiert, netto)
+- Vertreter-Zuordnung: Kundenstamm oder Vertreter 3? (siehe `docs/lector-schema/erkenntnisse.md`)
+- Eigene `MANDANTID`, weitere Mandanten?
+- Umsatz = fakturiert netto aus `BI_UMSATZ` (Vorschlag); Auftragseingang zusätzlich aus `BI_VORGANG.AuftragVolumen`?

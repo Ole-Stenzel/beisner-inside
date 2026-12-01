@@ -16,7 +16,13 @@ Grundsatz für alle: **BeisnerINSIDE liest nur.** Jede Anbindung bekommt einen e
 
 **Wofür:** Kundenstamm für BeisnerCRM, Umsätze und Kennzahlen für die Vertriebsauswertungen, offene Aufträge für den Papier-Bestellvorschlag.
 
-**Zugang:** Eigene Datenbankverbindung `lector` in `config/database.php`, Werte in `.env`. Der Datenbankbenutzer hat nur Leserechte (CSB).
+**Zugang:** Eigene Datenbankverbindung `lector` in `config/database.php`, Werte in `.env`. Der Datenbankbenutzer hat nur Leserechte (CSB). **Microsoft SQL Server** – Treiber `sqlsrv`.
+
+**Erkenntnisse aus der Struktur (01.12.2026):** [lector-schema/erkenntnisse.md](lector-schema/erkenntnisse.md) · Zuordnung: [lector-schema/mapping.md](lector-schema/mapping.md)
+- 734 Tabellen, 460 Sichten, kaum deklarierte Fremdschlüssel.
+- **Fertige BI-Sichten nutzen:** `BI_KUNDEN`, `BI_UMSATZ`, `BI_VORGANG`, `BI_VORGANGPOS`, `BI_KUNDEN_STATISTIK`.
+- Umsatz: `BI_UMSATZ` (Stornos raus, Gutschriften negativ). Vertreter: Kundenstamm oder Vertreter 3 des Vorgangs – Entscheidung offen.
+- Gesperrte Felder (Bank, Kreditlimit, Geburtstag, Kennwörter, Provisionen): siehe Erkenntnisse, Abschnitt 7.
 
 **Regeln**
 - Nur `SELECT`. Kein Schreiben, keine gespeicherten Prozeduren, die etwas verändern.
@@ -25,9 +31,9 @@ Grundsatz für alle: **BeisnerINSIDE liest nur.** Jede Anbindung bekommt einen e
 - Tabellen- und Feldnamen von LECTOR an **einer** Stelle übersetzen (`app/Integrations/Lector/`), nicht im ganzen Code verteilen – bei Updates von LECTOR muss nur dort angepasst werden.
 
 **Offen**
-- Datenbanktyp und Zugangsdaten von CSB (Treiber `sqlsrv` ist voreingestellt; im Docker-Image muss dann der passende PHP-Treiber ergänzt werden).
-- Grundaufbau der LECTOR-Tabellen und die Excel-Kopfzeilen der bisherigen Vertriebslisten, um die Felder zuzuordnen.
-- Verträgt LECTOR ständige Leseabfragen? (Frage an CSB)
+- Zugangsdaten (Server, Datenbank, Benutzer) für die VM von CSB; im Docker-Image Microsoft-ODBC-Treiber und `pdo_sqlsrv` ergänzen (Aufgabe A6).
+- Offene Fachfragen: [lector-schema/erkenntnisse.md](lector-schema/erkenntnisse.md), Abschnitt 8.
+- Verträgt LECTOR ständige Leseabfragen? (Frage an CSB) – deshalb Spiegel-Tabellen statt Live-Abfragen.
 
 **BeisnerCRM:** Die bisherigen Excel-Listen (Neukundenakquise, Marketing-Kundenliste) werden mit dem LECTOR-Kundenstamm abgeglichen; Auswahl nach Bestellungen der letzten 5–6 Jahre, mit manueller Endprüfung. Kampagnen nur für Personen, die in der Rechtevergabe freigegeben sind.
 

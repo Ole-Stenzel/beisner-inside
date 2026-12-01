@@ -35,8 +35,8 @@ BeisnerINSIDE ist das Dach. Die Teilprojekte entstehen teils als eigenständige 
 | Teilprojekt | Was es ist | Stand (27.11.2026) | Rolle in BeisnerINSIDE |
 |---|---|---|---|
 | **BeisnerDASHBOARD** | Oberfläche von BeisnerINSIDE: Menü nach Rollen, Kacheln, Favoriten, Schnellstart | 2.2 als HTML-Datei, **3.0 = dieses Repository** | Kern – alles andere hängt sich hier ein |
-| **BeisnerPAPERSTOCK** | Papierdatenbank: Suche in der Lager-Excel (Gattung, Grammatur, Format, Großhändler, Datenblatt) | Vorschau v9, Intranet-Paket | zuerst als Link, später eigenes Modul mit Bestellvorschlag |
-| **BeisnerPAPERPRICES** | Papierpreise: Basispreise mehrerer Lieferanten, Fakturapreis je 100 kg | 2.3, Basispreise ab 16.10.2026, Mengen zuerst in Bogen, Dashboard-Kachel mit Schnellsuche | zuerst als Link/Kachel, Optik und Suche wie PAPERSTOCK |
+| **BeisnerPAPERSTOCK** | Papierdatenbank: Suche in der Lager-Excel (Gattung, Grammatur, Format, Großhändler, Datenblatt) | Version 11, Intranet-Paket | zuerst als Link, später eigenes Modul mit Bestellvorschlag |
+| **BeisnerPAPERPRICES** | Papierpreise: Basispreise mehrerer Lieferanten, Fakturapreis je 100 kg | 2.4, Basispreise ab 16.10.2026, Mengen in Bogen, Gewichtsrechner, Dashboard-Kachel mit Schnellsuche | zuerst als Link/Kachel, Optik und Suche wie PAPERSTOCK |
 | **BeisnerCRM** | Mini-CRM für den Vertrieb: Kunden, Kampagnen, Recherche, Import | 2.1 in Claude | Kundendaten **nur aus LECTOR**, später Modul hier |
 | **BeisnerTIME** | Anbindung der Zeiterfassung TiMaS | Recherche und Rechtekonzept fertig | Phase 3: Anwesenheit, Tageszettel, Terminals |
 | **BeisnerPROMPT** | Werkbank für KI-Prompts | läuft, im Dashboard verlinkt | bleibt verlinktes Werkzeug |
@@ -56,7 +56,9 @@ Jede Anbindung bekommt einen eigenen Ordner `app/Integrations/<System>/` mit ein
 
 ### LECTOR (MIS, Hersteller CAI)
 - Kalkulation, Angebote, Aufträge, Kunden, Material. Gilt als geschlossenes System, Exporte sind rudimentär – bessere Vertriebsauswertungen sind der größte Hebel.
-- **Zugang:** Nur-Lesen-Zugriff auf die SQL-Datenbank, mit CSB eingerichtet. In Laravel als eigene Verbindung `lector` (siehe `docs/integrationen.md`), nie über die Standardverbindung.
+- **Zugang:** Nur-Lesen-Zugriff auf die SQL-Datenbank (**Microsoft SQL Server**), mit CSB eingerichtet. In Laravel als eigene Verbindung `lector` (siehe `docs/integrationen.md`), nie über die Standardverbindung.
+- **Bevorzugt LECTORs eigene BI-Sichten lesen** (`BI_KUNDEN`, `BI_UMSATZ`, `BI_VORGANG`, `BI_VORGANGPOS`) statt Rohtabellen. Struktur und gesperrte Felder: `docs/lector-schema/erkenntnisse.md`, Zuordnung: `mapping.md`.
+- Bank-, Kredit-, Geburtstags-, Kennwort- und Provisionsfelder **nie** abfragen.
 - Nur `SELECT`. Abfragen sparsam und zwischengespeichert (Cache), damit LECTOR nicht ausgebremst wird.
 - **Kundendaten im CRM kommen ausschließlich aus LECTOR.** Interessenten werden in LECTOR angelegt, nicht in BeisnerINSIDE. Nichts wird zurückgeschrieben.
 

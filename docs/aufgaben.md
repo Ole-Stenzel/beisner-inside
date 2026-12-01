@@ -26,7 +26,7 @@ Das Grundgerüst wurde ohne Laravel-Installation geschrieben und ist **noch nie 
 > Lies docs/microsoft-login.md und docs/specs/03-microsoft-login.md. Installiere laravel/socialite und socialiteproviders/microsoft-azure (freigegeben), baue Weiterleitung und Rückkehr, Regeln R1–R6, Tests mit simuliertem Microsoft-Benutzer.
 
 ### A6 · LECTOR-Spiegel und Abgleich · Spec 04, Teil 1
-> Lies docs/specs/04-vertriebsauswertungen.md und docs/integrationen.md. Baue drafts/04-lector-spiegel.yaml. Lege app/Integrations/Lector an: Lese-Client über die Verbindung 'lector', Mapping.php (zunächst Platzhalter laut docs/lector-schema/mapping-vorlage.md), Befehl `lector:sync` (Kunden alle 15 Min., Umsätze nachts) mit Fehlerbehandlung nach R3. Ohne LECTOR-Zugang: Tests mit Fake-Client. Lade die Testdaten mit DemoSeeder.
+> Lies docs/specs/04-vertriebsauswertungen.md, docs/integrationen.md, docs/lector-schema/erkenntnisse.md und mapping.md. Ergänze im Dockerfile den Microsoft-ODBC-Treiber und pdo_sqlsrv. Baue drafts/04-lector-spiegel.yaml und ergänze lector_orders und lector_prospects laut mapping.md. Lege app/Integrations/Lector an: Lese-Client über die Verbindung 'lector', Mapping.php (zunächst Platzhalter laut docs/lector-schema/mapping-vorlage.md), Befehl `lector:sync` (Kunden alle 15 Min., Umsätze nachts) mit Fehlerbehandlung nach R3. Ohne LECTOR-Zugang: Tests mit Fake-Client. Lade die Testdaten mit DemoSeeder.
 
 ### A7 · Vertriebsauswertungen · Spec 04, Teil 2
 > Baue die Seiten aus docs/specs/04-vertriebsauswertungen.md auf den Spiegel-Tabellen: Übersicht, Kundenliste, Kundenblatt, Warnliste, ABC, Vertreter, Export. Sichtbarkeit nach Rolle und rep_code, auch im Export. Diagramme ohne externe Bibliothek (SVG/CSS). Prüfkriterien mit den Testdaten als Tests.
@@ -45,7 +45,8 @@ Das Grundgerüst wurde ohne Laravel-Installation geschrieben und ist **noch nie 
 ## Was Ole liefert
 | Was | Für | Wann |
 |---|---|---|
-| Ergebnis der LECTOR-Strukturabfrage (CSB, `docs/lector-schema/`) | A6–A8 | so bald wie möglich |
+| ~~Ergebnis der LECTOR-Strukturabfrage~~ – **liegt vor** (01.12.), siehe `docs/lector-schema/erkenntnisse.md` | A6–A8 | erledigt |
+| Entscheidung Vertreter-Zuordnung, Mandant, Nutzung INFOKONTAKTE/eCRM | A6–A8 | vor A7 |
 | Screenshot LECTOR-Kundenanlage | A8 | nächste Woche |
 | Die zwei Personen für den Firmen-Account | A2 | vor A2 |
 | Adressen Papierlager/Papierpreise, Startadresse Prinect-Lese-Ansicht | A4 | vor A4 |

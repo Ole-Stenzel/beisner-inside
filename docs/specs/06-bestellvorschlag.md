@@ -16,6 +16,9 @@ Aus Bestand, Mindestmenge und offenen Aufträgen einen **Vorschlag** machen, mit
 4. Mensch prüft, ändert, gibt frei → Mailentwurf in Outlook an den Großhändler (kein automatischer Versand).
 5. Alles protokolliert.
 
+## Quelle in LECTOR
+`BI_VORGANGPOS` hat je Position **Material**, Auflage, Format, Umfang und Produktionsstatus – Grundlage für den Papierbedarf offener Aufträge. Kalkulation: `KALBB_PAPIER`.
+
 ## Offene Fragen
 - Mindestmengen: wer pflegt?
 - Wo stehen Materialbedarfe in LECTOR?

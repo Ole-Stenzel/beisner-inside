@@ -16,6 +16,9 @@ Ein kurzer Branchenüberblick im Dashboard: morgens zum Einstieg, Aktualisierung
 - Weitere Quellen nach Freigabe durch Ole.
 - Das Instagram-Konto von BEISNER DRUCK bekommt **keine** Verbindung zu BeisnerNEWS.
 
+## Darstellung
+- Kleines Plugin auf der Startseite: **News-Slider mit Wischgeste** (wie in der n-tv-App), **5–8 verlinkte Meldungen** zum Anklicken.
+
 ## Technik (Vorschlag)
 - Nur **öffentliche Newsfeeds (RSS)** oder Seiten, deren Nutzung erlaubt ist; Nutzungsbedingungen je Quelle prüfen.
 - Abruf dreimal täglich (Laravel Scheduler: 7:00, 12:00, 16:00).

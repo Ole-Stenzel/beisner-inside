@@ -10,6 +10,11 @@
 ## Ziel
 Ein schlankes CRM statt verstreuter Excel-Listen: Kundenblatt mit allem Wichtigen, Besuchsberichte, Wiedervorlagen und ein kleines Kampagnenmanagement für Postaussendungen (BEEINDRUCKEND, Weihnachtskarte, Lackmailing). **Kein großes CRM-System.**
 
+## Quelle in LECTOR (Stand 01.12.2026)
+- Ansprechpartner: Sicht `ANSPRECHPARTNER_KUNDEN` (mit `HAUPTANSPRECHPARTNER`), Status aktiv über `ANSPRECHPARTNER.DEACTIVATED`; **nie** `GEBURTSTAG` oder Webshop-Zugangsdaten.
+- Interessenten: eigene Tabelle `INTERESSENTEN` – werden mitgelesen (`lector_prospects`), damit neue Interessenten nach ≤ 15 Minuten im CRM stehen.
+- LECTOR hat ein eigenes Kontaktprotokoll (`INFOKONTAKTE` mit Wiedervorlage) und eCRM-Tabellen: prüfen, ob genutzt. Falls ja, im Kundenblatt **lesend** anzeigen; Besuchsberichte bleiben in BeisnerINSIDE.
+
 ## Grundprinzip
 - **Kunden und Ansprechpartner kommen aus LECTOR** (Spiegel aus 04). Neue Interessenten werden **in LECTOR** angelegt und erscheinen nach dem nächsten Abgleich (≤ 15 Minuten).
 - BeisnerCRM ergänzt nur, was LECTOR nicht hat: Einstufung, Akquise-Status, Werbeeinwilligungen, Besuchsberichte, Kampagnen.
