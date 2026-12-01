@@ -49,7 +49,7 @@ Vertreter 3 und Kunden-Vertreter stimmen **zunehmend überein: rund 70 % (2022) 
 | `ANSPRECHPARTNER` (+ Sicht `ANSPRECHPARTNER_KUNDEN`) | Personen zu Kunden, Interessenten, Lieferanten über `ORG`/`ORGID`; `HAUPTANSPRECHPARTNER`, `POSITION`, `DEACTIVATED` | nur Kunden-/Interessenten-Ansprechpartner spiegeln |
 | `INTERESSENTEN` (+ `LCINTERESSENTEN`) | eigene Tabelle mit Vertreter, Branche, Sachbearbeiter | **hier legt der Vertrieb Interessenten an** – BeisnerCRM liest sie mit |
 | `INFOKONTAKTE` (+ Arten, Betreff, Status) | Kontaktprotokoll in LECTOR mit `WIEDERVORLAGETERMIN`, Bezug zu Vorgang | prüfen, ob genutzt; BeisnerCRM kann es **lesen**, Besuchsberichte bleiben in BeisnerINSIDE |
-| `ECRM*` (16 Tabellen) | eCRM-Modul von LECTOR | prüfen, ob lizenziert/genutzt – nicht doppelt bauen |
+| `ECRM*` (16 Tabellen) | Versuchslandschaft von EFI (früherer Eigentümer von LECTOR), nie umgesetzt, nie aktivierbar | **ignorieren** – nicht lesen, nicht spiegeln (geklärt 01.12.2026) |
 | `BRANCHEN`, `KUNDENGRUPPEN`, `VERTRETER` | Schlüssel | in Spiegel übernehmen |
 
 ## 6. Schlüssellisten (A4)
@@ -72,6 +72,6 @@ Vertreter 3 und Kunden-Vertreter stimmen **zunehmend überein: rund 70 % (2022) 
 ## 8. Offene Fragen
 1. Vertreter-Zuordnung für Leistungsauswertungen: Kunden-Vertreter oder Vertreter 3? (Abschnitt 4)
 2. Welche `MANDANTID` ist BEISNER DRUCK – gibt es weitere Mandanten?
-3. Werden `INFOKONTAKTE` und das eCRM-Modul genutzt?
+3. Werden `INFOKONTAKTE` genutzt? (eCRM: geklärt – Altlast, ignorieren)
 4. Welche Anfragen zählen als Angebot (`VGBASE.TYPID = 1`)? Gegenprobe mit einem bekannten Kunden.
 5. Ab wann sollen Umsätze gelten (Daten ab 2022)?

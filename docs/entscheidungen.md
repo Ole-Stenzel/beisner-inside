@@ -17,3 +17,4 @@ Was entschieden ist, mit Grund. Neue Entscheidungen oben anfügen. Claude schlä
 | 26.11.2026 | **Anmeldung über Microsoft 365** mit Zwei-Faktor | alle haben ein Konto, kein weiteres Passwort |
 | 26.11.2026 | Code in **GitHub**, jede Änderung per Pull Request, Ole gibt frei | Nachvollziehbarkeit, Vier-Augen-Prinzip |
 | 26.11.2026 | Bestellungen **nie automatisch**, immer nach Freigabe | bewusste Entscheidung bleibt beim Menschen |
+| 01.12.2026 | **eCRM-Tabellen in LECTOR ignorieren** | Versuchslandschaft von EFI, nie umgesetzt und nie aktivierbar |

@@ -46,7 +46,7 @@ Das Grundgerüst wurde ohne Laravel-Installation geschrieben und ist **noch nie 
 | Was | Für | Wann |
 |---|---|---|
 | ~~Ergebnis der LECTOR-Strukturabfrage~~ – **liegt vor** (01.12.), siehe `docs/lector-schema/erkenntnisse.md` | A6–A8 | erledigt |
-| Entscheidung Vertreter-Zuordnung, Mandant, Nutzung INFOKONTAKTE/eCRM | A6–A8 | vor A7 |
+| Entscheidung Vertreter-Zuordnung, Mandant, Nutzung INFOKONTAKTE | A6–A8 | vor A7 |
 | Screenshot LECTOR-Kundenanlage | A8 | nächste Woche |
 | Die zwei Personen für den Firmen-Account | A2 | vor A2 |
 | Adressen Papierlager/Papierpreise, Startadresse Prinect-Lese-Ansicht | A4 | vor A4 |

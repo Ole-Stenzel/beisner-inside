@@ -59,6 +59,7 @@ Jede Anbindung bekommt einen eigenen Ordner `app/Integrations/<System>/` mit ein
 - **Zugang:** Nur-Lesen-Zugriff auf die SQL-Datenbank (**Microsoft SQL Server**), mit CSB eingerichtet. In Laravel als eigene Verbindung `lector` (siehe `docs/integrationen.md`), nie über die Standardverbindung.
 - **Bevorzugt LECTORs eigene BI-Sichten lesen** (`BI_KUNDEN`, `BI_UMSATZ`, `BI_VORGANG`, `BI_VORGANGPOS`) statt Rohtabellen. Struktur und gesperrte Felder: `docs/lector-schema/erkenntnisse.md`, Zuordnung: `mapping.md`.
 - Bank-, Kredit-, Geburtstags-, Kennwort- und Provisionsfelder **nie** abfragen.
+- `ECRM*`-Tabellen ignorieren: Altlast einer Versuchslandschaft von EFI, nie aktivierbar.
 - Nur `SELECT`. Abfragen sparsam und zwischengespeichert (Cache), damit LECTOR nicht ausgebremst wird.
 - **Kundendaten im CRM kommen ausschließlich aus LECTOR.** Interessenten werden in LECTOR angelegt, nicht in BeisnerINSIDE. Nichts wird zurückgeschrieben.
 
